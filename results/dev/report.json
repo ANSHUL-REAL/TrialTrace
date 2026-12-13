@@ -1,0 +1,80 @@
+{
+  "pairs": 50,
+  "vector": {
+    "accuracy": 0.54,
+    "macro_f1": 0.54724111866969,
+    "evidence_hit_at_3": 0.40816326530612246,
+    "scorable": 49,
+    "mean_seconds": 0.6332208979985444,
+    "p95_seconds": 0.8277219449839321,
+    "mean_input_tokens": 466.1,
+    "api_usd_per_question": 0,
+    "amortized_seconds": 1.0840051539998967,
+    "mean_retrieval_seconds": 0.006173206001403741
+  },
+  "graph": {
+    "accuracy": 0.62,
+    "macro_f1": 0.5918803418803419,
+    "evidence_hit_at_3": 0.7551020408163265,
+    "scorable": 49,
+    "mean_seconds": 0.7020900380029343,
+    "p95_seconds": 0.9349907800060464,
+    "mean_input_tokens": 508.14,
+    "api_usd_per_question": 0,
+    "amortized_seconds": 1.228638682003366,
+    "mean_retrieval_seconds": 0.09760853600106202
+  },
+  "flat": {
+    "accuracy": 0.6,
+    "macro_f1": 0.5866666666666667,
+    "evidence_hit_at_3": 0.7142857142857143,
+    "scorable": 49,
+    "mean_seconds": 0.6617323539988138,
+    "p95_seconds": 0.8609198249949256,
+    "mean_input_tokens": 485.52,
+    "api_usd_per_question": 0,
+    "amortized_seconds": 1.1125166100001662,
+    "mean_retrieval_seconds": 0.009501050001126714
+  },
+  "graph_only": 6,
+  "vector_only": 2,
+  "split": "validation",
+  "valid_prompts": 1237,
+  "papers": 13,
+  "model": "Qwen3-4B-Q4_K_M",
+  "complete": false,
+  "shared_index_s": 22.539212800067617,
+  "graph_index_s": 3.7882193999539595,
+  "graph_minus_vector": {
+    "accuracy": {
+      "delta": 0.08,
+      "ci95": [
+        -0.056617250673854445,
+        0.2558139534883721
+      ]
+    },
+    "evidence": {
+      "delta": 0.3469387755102041,
+      "ci95": [
+        0.1730603448275862,
+        0.5476540616246494
+      ]
+    }
+  },
+  "graph_minus_flat": {
+    "accuracy": {
+      "delta": 0.02,
+      "ci95": [
+        -0.046511627906976744,
+        0.08333333333333333
+      ]
+    },
+    "evidence": {
+      "delta": 0.04081632653061224,
+      "ci95": [
+        -0.0425531914893617,
+        0.13953488372093023
+      ]
+    }
+  }
+}

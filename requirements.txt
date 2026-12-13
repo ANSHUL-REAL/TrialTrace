@@ -5,6 +5,7 @@ colorama==0.4.6
 filelock==4.5.3
 flatbuffers==26.12.11
 fsspec==2026.9.0
+gnumake==4.4.1
 h11==0.16.0
 hf-xet==1.8.2
 httpcore2==2.18.1

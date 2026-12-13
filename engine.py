@@ -51,7 +51,7 @@ def connect():
 
 async def build(db,pmc,ps):
     ner=NERExtractor(engine="regex")
-    ns='tt3-'+pmc+'-'
+    ns='tt4-'+pmc+'-'
     nodes=[]
     entities={}
     edges=[]
@@ -60,11 +60,16 @@ async def build(db,pmc,ps):
         nodes.append(dict(id=pid,doc=ns,num=i))
         ex=await ner.extract(ParsedDocument(text=p['text'],media_type='text/plain'))
         names={'entity:'+e.name.casefold() for e in ex.entities if words(e.name)}
+        # Bind explicit trial arm designations and long forms to their aliases.
+        for arm in re.findall(r'\b(?:group|arm)\s+([A-Z0-9]{1,5})\b',p['text'],re.I):
+            if arm.isupper() or arm.isdigit():
+                names.add('arm:'+arm.lower())
         names.add("section:"+p['section'])
         for name in sorted(names):
             eid=int(hashlib.sha256((ns+name).encode()).hexdigest()[:15],16)
             entities[eid]=dict(id=eid,name=name)
-            edges.append(dict(f=pid,t=eid,id=pid^eid))
+            edge_id=int(hashlib.sha256(f'{pid}:{eid}'.encode()).hexdigest()[:15],16)
+            edges.append(dict(f=pid,t=eid,id=edge_id))
     for query,rows in [
         ("MERGE (n {id: row.id}) SET n:TTChunk, n.doc=row.doc, n.num=row.num",nodes),
         ("MERGE (n {id: row.id}) SET n:TTAnchor, n.name=row.name",list(entities.values())),
@@ -85,17 +90,30 @@ def expand(ps,scores,graph,q):
     paths=[[] for _ in ps]
     seeds=set(map(int,np.argsort(-scores)[:6]))
     outcome=words(q['Outcome'])
-    for key,group in graph.items():
+    query=' '.join(q[k] for k in ['Intervention','Comparator','Outcome'])
+    aliases=set()
+    for m in re.finditer(r"\(([A-Z][A-Z0-9-]{1,9})\)",query):
+        aliases.add(m[1].lower())
+    for key,group in sorted(graph.items()):
         name=key.split(':',1)[1]
         if key.startswith("section:"):
             weight=.24 if re.search(r'RESULT|FINDING|^BODY\.R\b',name) else .09 if re.search('ABSTRACT|DISCUSSION|CONCLUSION',name) else -.12
             for i in group:
                 bonus[i]+=weight
                 paths[i].append(key)
+        elif key.startswith('arm:'):
+            if re.search(r'\b(?:group|arm)\s+'+re.escape(name)+r'\b',query,re.I):
+                for i in group:
+                    bonus[i]+=.10
+                    paths[i].append(key)
         elif group & seeds and 1<len(group)<=max(8,len(ps)//4):
             src=min(group & seeds,key=lambda j:(-scores[j],j))
+            # A long form in a semantic seed links to acronym-only results.
+            matches=name in aliases or (len(name)<=9 and any(
+                '('+name+')' in ps[j]['text'].lower() and outcome & words(ps[j]['text'])
+                for j in group & seeds))
             for i in group-{src}:
-                bonus[i]+=0.07/math.sqrt(len(group))
+                bonus[i]+=(.12 if matches else 0.035/math.sqrt(len(group)))
                 paths[i].append(f"passage {src} -> {key} -> {i}")
     for i,p in enumerate(ps):
         bonus[i]+=.14*len(outcome & words(p['text']))/max(1,len(outcome))
