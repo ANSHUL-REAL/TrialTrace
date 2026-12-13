@@ -1,0 +1,37 @@
+{
+  "pairs": 50,
+  "vector": {
+    "accuracy": 0.26,
+    "evidence_hit_at_3": 0.40816326530612246,
+    "scorable": 49,
+    "mean_seconds": 1.008452610000968,
+    "p95_seconds": 0.5394985850012743,
+    "mean_input_tokens": 408.1,
+    "api_usd_per_question": 0
+  },
+  "graph": {
+    "accuracy": 0.32,
+    "evidence_hit_at_3": 0.7551020408163265,
+    "scorable": 49,
+    "mean_seconds": 0.7199426699982723,
+    "p95_seconds": 2.1868425500084405,
+    "mean_input_tokens": 459.78,
+    "api_usd_per_question": 0
+  },
+  "flat": {
+    "accuracy": 0.34,
+    "evidence_hit_at_3": 0.7142857142857143,
+    "scorable": 49,
+    "mean_seconds": 0.23127646600012666,
+    "p95_seconds": 0.38450494499702453,
+    "mean_input_tokens": 427.52,
+    "api_usd_per_question": 0
+  },
+  "graph_only": 6,
+  "vector_only": 3,
+  "split": "validation",
+  "valid_prompts": 1237,
+  "papers": 13,
+  "shared_index_s": 22.72507270000642,
+  "graph_index_s": 3.480284099961864
+}
