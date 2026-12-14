@@ -1,12 +1,55 @@
 # TrialTrace
 
-[Open the local homepage](http://127.0.0.1:8765/) · [Test results](results/test3/report.json) · [Prediction ledger](results/test3/ledger.csv)
+**Check a clinical trial finding against the exact passage that supports it.**
 
-TrialTrace helps systematic reviewers check a reported comparison against its paper. Choose an intervention, comparator and outcome. Two retrieval methods independently supply the same local model with passages. Inspect the prediction, jump to its source and follow abbreviations back to their definitions. Use this for research review only. No significant difference does not establish equivalence.
+[Open the interactive demo](https://anshul-real.github.io/TrialTrace/) · [Watch the 1:58 film](https://anshul-real.github.io/TrialTrace/#/film) · [Explore the benchmark](https://anshul-real.github.io/TrialTrace/#/benchmark) · [Architecture](ARCHITECTURE.md)
 
-[Architecture and verification](ARCHITECTURE.md)
+[![Three trials. One drug. Do the findings disagree? Watch the TrialTrace demo.](docs/cover.jpg)](https://anshul-real.github.io/TrialTrace/#/film)
 
-## Multi-paper workspace
+## The problem
+
+A systematic reviewer sees three papers that mention the same drug. One measures nerve pain, another compares nasal sprays, and a third studies a respiratory outcome. A search can find all three. The reviewer still needs to establish whether the papers answer the same question.
+
+TrialTrace helps the reviewer make that decision. Start with the intervention, comparator and outcome. Follow shared terms to the passages behind each prediction. Check the comparison in context, mark exclusions and export a report with citations and reviewer notes.
+
+**Try it in a minute.** Open the [three-paper review](https://anshul-real.github.io/TrialTrace/#/workspace), choose **pain**, expand a study and open a numbered passage. Inspect the multi-arm warning, add a note and export the report. The public demo uses recorded model outputs. It loads original articles from the pinned Evidence Inference release. Edits stay in the current tab. Run locally for uploads, new questions and persistent projects.
+
+## What changes for a reviewer
+
+| Review task | How TrialTrace handles it |
+| --- | --- |
+| Check which groups were compared | Edit the extracted comparison before running inference. |
+| Follow a term across studies | SelfGraph extracts passages and named entities. HydraDB stores links to terms, sections and trial groups. Open linked passages even when they fall outside the model’s top three. |
+| Investigate opposite predictions | Inspect differences in procedure, population and endpoint. Missing evidence and mixed significance get distinct flags. |
+| Hand off a decision | Export HTML or JSON with source offsets, review decisions, notes and document hashes. |
+
+## Measured against vector RAG
+
+On 1,224 eligible questions from 334 papers, TrialTrace answered **206 more questions correctly** than MiniLM vector retrieval. Both methods supplied three passages from the same paper to the same local Qwen3 4B model.
+
+| Metric | TrialTrace | Vector RAG |
+| --- | ---: | ---: |
+| Answer accuracy | **76.88%** | 60.05% |
+| Evidence Hit@3 | **83.83%** | 34.65% |
+| Correct with evidence overlap | **67.16%** | 25.70% |
+| Mean query time | 562 ms | 512 ms |
+| API fees per question | $0 | $0 |
+
+Evidence Hit@3 counts any overlap with an expert annotation on the 1,218 scorable questions. The test measures within-paper evidence retrieval and direction classification. Cross-paper comparison remains a review aid. The full pipeline beat both vector search and the section-aware control. Disabling entity and group links alone yielded 76.96% accuracy, so their independent accuracy benefit is unproven. The revised reader was evaluated on an already used split. Timings combine saved retrieval and new generation, excluding indexing. Power and hardware are unpriced.
+
+[Full report](results/test3/report.json) · [Prediction ledger](results/test3/ledger.csv) · [Link removal experiment](results/test3/ablation.json) · [Source verification](results/test3/sources.json) · [Captions](docs/demo.srt)
+
+## Who would use it
+
+A systematic review consultancy can use TrialTrace as a second check before delivering an evidence table. A pilot would compare review time per verified finding, missed outcomes and corrections against the team's current workflow. Clinical interpretation stays with the reviewer.
+
+Built for the **HydraDB Prove It Hackathon** with [HydraDB](https://github.com/hydra-db/hydradb) and [SelfGraph](https://github.com/hydra-db/selfgraph). Research use only.
+
+## Run TrialTrace
+
+For a quick look at saved results, run `python viewer.py` from the project directory with Python 3.12. Open [localhost:8765](http://127.0.0.1:8765/). For live inference, follow the [Windows setup](#reproduce-on-windows-x64) or [Linux setup](#data-contract) below.
+
+### Multi-paper workspace
 
 Open [Workspace](http://127.0.0.1:8765/workspace) with the local server, HydraDB and Qwen3 running. Choose **Load 3 sample trials** or add public PDF and TXT files. Each comparison accepts up to eight selected studies, with at most 100,000 extracted characters and 600 passages per study. Name a project to keep reviews separate.
 

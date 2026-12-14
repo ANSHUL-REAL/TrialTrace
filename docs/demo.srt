@@ -1,0 +1,199 @@
+1
+00:00:00,450 --> 00:00:01,930
+Three clinical trials.
+
+2
+00:00:01,930 --> 00:00:02,730
+One drug.
+
+3
+00:00:02,730 --> 00:00:05,239
+Do their findings actually disagree?
+
+4
+00:00:06,450 --> 00:00:07,660
+Meet TrialTrace.
+
+5
+00:00:07,660 --> 00:00:09,810
+It helps systematic reviewers check a finding
+
+6
+00:00:09,810 --> 00:00:12,775
+against the exact words in the paper.
+
+7
+00:00:13,440 --> 00:00:15,500
+Here are three published trials.
+
+8
+00:00:15,500 --> 00:00:17,600
+Let’s ask, did lidocaine reduce pain
+
+9
+00:00:17,600 --> 00:00:19,317
+compared with placebo?
+
+10
+00:00:20,040 --> 00:00:21,610
+The reviewer checks the treatment,
+
+11
+00:00:21,610 --> 00:00:23,940
+the comparison group, and the outcome.
+
+12
+00:00:23,940 --> 00:00:25,960
+Then we run all three papers.
+
+13
+00:00:26,850 --> 00:00:29,540
+SelfGraph extracts passages and entities.
+
+14
+00:00:29,540 --> 00:00:32,210
+HydraDB links shared terms across papers,
+
+15
+00:00:32,210 --> 00:00:34,989
+keeping a path back to each source.
+
+16
+00:00:35,640 --> 00:00:38,350
+Two predictions point in opposite directions.
+
+17
+00:00:38,350 --> 00:00:41,050
+The third study lacks the requested outcome,
+
+18
+00:00:41,050 --> 00:00:42,925
+so TrialTrace holds back.
+
+19
+00:00:43,440 --> 00:00:44,870
+Follow the pain link.
+
+20
+00:00:44,870 --> 00:00:46,900
+Choose a paper, open a passage,
+
+21
+00:00:46,900 --> 00:00:49,509
+and read the highlighted text in context.
+
+22
+00:00:50,040 --> 00:00:51,190
+Here’s the catch.
+
+23
+00:00:51,190 --> 00:00:53,190
+One study looks at nerve pain.
+
+24
+00:00:53,190 --> 00:00:55,030
+Another compares nasal sprays,
+
+25
+00:00:55,030 --> 00:00:57,290
+where discomfort from the spray and pain
+
+26
+00:00:57,290 --> 00:00:59,971
+during the procedure are different outcomes.
+
+27
+00:01:00,840 --> 00:01:02,950
+Flag that comparison for review.
+
+28
+00:01:02,950 --> 00:01:05,490
+Save a note, then export the findings,
+
+29
+00:01:05,490 --> 00:01:08,168
+citations, and decisions in one report.
+
+30
+00:01:09,240 --> 00:01:10,650
+Now, a separate test.
+
+31
+00:01:10,650 --> 00:01:13,460
+On one paper, we give the same local model
+
+32
+00:01:13,460 --> 00:01:16,099
+three passages from each retrieval method.
+
+33
+00:01:17,040 --> 00:01:19,200
+For disease control, the graph answer
+
+34
+00:01:19,200 --> 00:01:20,580
+matches the expert label.
+
+35
+00:01:20,580 --> 00:01:22,110
+Vector search misses it.
+
+36
+00:01:22,110 --> 00:01:23,835
+How often does that happen?
+
+37
+00:01:25,050 --> 00:01:27,790
+Across 1,224 questions,
+
+38
+00:01:27,790 --> 00:01:31,270
+TrialTrace reached nearly 77% accuracy,
+
+39
+00:01:31,270 --> 00:01:34,234
+versus 60% for vector retrieval.
+
+40
+00:01:35,040 --> 00:01:37,330
+It also found expert-marked evidence
+
+41
+00:01:37,330 --> 00:01:39,150
+in 84% of cases.
+
+42
+00:01:39,150 --> 00:01:41,040
+The score measures overlap,
+
+43
+00:01:41,040 --> 00:01:43,435
+so the reviewer still checks the text.
+
+44
+00:01:44,040 --> 00:01:45,730
+Removing entity and group links
+
+45
+00:01:45,730 --> 00:01:47,630
+barely changed accuracy.
+
+46
+00:01:47,630 --> 00:01:49,950
+Their clearest value here is the path
+
+47
+00:01:49,950 --> 00:01:51,048
+you can inspect.
+
+48
+00:01:52,050 --> 00:01:52,930
+TrialTrace.
+
+49
+00:01:52,930 --> 00:01:54,430
+From a question, to a finding,
+
+50
+00:01:54,430 --> 00:01:56,541
+to the line that supports it.
