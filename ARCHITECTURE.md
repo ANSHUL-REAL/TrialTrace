@@ -1,5 +1,13 @@
 # TrialTrace data flow
 
+## Cross-paper workspace
+
+The workspace accepts a natural-language comparison question. Local Qwen3 extracts a draft intervention, comparator and outcome. The reviewer can edit each field before submission. The browser sends the selected text and reviewed fields to the local comparison endpoint. No benchmark annotations enter this flow.
+
+Each source goes through SelfGraph chunking and entity extraction. Its exact UTF-8 digest determines a paper namespace. The workspace adds shared TTTopic nodes for normalized question terms found in the papers. TTMentions edges connect each matching TTChunk to a topic. A Bolt traversal reads passage memberships across papers. The service filters results to the requested document digests, checks link counts and adds a ranking bonus for terms shared across selected papers. The UI can open every matched passage using its original offsets, including passages outside the three passed to Qwen.
+
+The screen abstains when terms are missing or there is no matching excerpt with comparison language. Matching words anywhere in an article cannot establish a correct arm pairing. Multi-arm cues and missing joint mentions trigger warnings. Opposite predictions and mixed significance are separate flags. No automated adjustment for patient population, follow-up, dose or effect size is attempted. The selected passages and report decisions are stored locally in IndexedDB and exportable as HTML or JSON. This workflow is separate from the published single-paper evaluation.
+
 The user supplies a paper and a comparison. Each method returns a predicted direction and the three excerpts it used. The reviewer's job is to check which comparison the authors actually reported.
 
 ```mermaid

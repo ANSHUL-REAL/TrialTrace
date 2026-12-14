@@ -10,6 +10,7 @@ def application():
         return Path(name).read_text(encoding='utf8')
     html=read('app.html')
     for key,page,styles in [
+        ('research','research',['research']),
         ('desk','desk',['desk']),
         ('library','index',['library','workspace']),
         ('benchmark','index',['library','workspace']),
@@ -56,12 +57,16 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
     def do_POST(self):
-        if self.path not in ('/analyze','/compare','/pdf') or self.headers.get('Content-Type')!=('application/pdf' if self.path=='/pdf' else 'application/json'):
+        if self.path not in ('/analyze','/compare','/pdf','/research') or self.headers.get('Content-Type')!=('application/pdf' if self.path=='/pdf' else 'application/json'):
             return self.send_error(400)
         if self.headers.get('Host') not in ('localhost:8765','127.0.0.1:8765') or self.headers.get('Origin') not in ('http://localhost:8765','http://127.0.0.1:8765'):
             return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length','0'))
+            if self.path=='/research':
+                if not 0<n<=4_000_000:return self.send_error(413)
+                import research
+                return self.send(research.run(json.loads(self.rfile.read(n))))
             if self.path=='/pdf':
                 if not 0<n<=12_000_000:return self.send_error(413)
                 from live import pdf_text
@@ -95,8 +100,10 @@ class Handler(BaseHTTPRequestHandler):
             if not path.is_file():return self.send_error(404)
             mime={'.woff2':'font/woff2','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript'}
             return self.send(path.read_bytes(),mime[path.suffix])
-        if url.path in ('/','/live','/review','/benchmark','/atlas'):
+        if url.path in ('/','/workspace','/live','/review','/benchmark','/atlas'):
             return self.send(application(),'text/html')
+        if url.path=='/collection':
+            return self.send([dict(pmc=n,text=paper(n)) for n in ('4893393','5426394','4602159')])
         if url.path=='/sample':
             return self.send(dict(source=paper('4815882'),questions=[
                 dict(id=i,query=archived('dev')[i]['query']) for i in (37,41)]))

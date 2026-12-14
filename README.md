@@ -6,6 +6,18 @@ TrialTrace helps systematic reviewers check a reported comparison against its pa
 
 [Architecture and verification](ARCHITECTURE.md)
 
+## Multi-paper workspace
+
+Open [Workspace](http://127.0.0.1:8765/workspace) with the local server, HydraDB and Qwen3 running. Choose **Load 3 sample trials** or add public PDF and TXT files. Each comparison accepts up to eight selected studies, with at most 100,000 extracted characters and 600 passages per study. Name a project to keep reviews separate.
+
+1. Ask a comparison question, for example “Did lidocaine reduce pain compared with placebo?” Choose **Extract fields** and correct the intervention, comparator and outcome as needed. The sample pre-fills all three. The reader supports comparison questions, not unrestricted clinical advice.
+2. Choose **Compare studies**. Inspect the shared terms and click a study to expand its linked passages. Select a passage to see the exact text in context. Look for missing outcomes, other arms, and differences in route, setting and population.
+3. Mark each finding as supported, excluded or needing a check. Add reviewer notes. The saved reports list reopens the question, evidence and decisions. Export a standalone HTML report for printing to PDF, or JSON with source hashes, offsets and graph references.
+
+The sample contains three distinct trial settings. Opposing model predictions flag a pair for inspection. They do not establish that the papers disagree about the same clinical question. The measured accuracy below is for within-paper retrieval and direction classification only. Cross-study screening, free-text parsing and review flags have not been benchmarked.
+
+The app stores project text and reports in IndexedDB for this browser profile and origin. Use the same hostname when returning. Clearing site data removes local projects. The server receives selected texts during analysis. HydraDB retains graph terms and relationships. Export important reviews and use public documents only.
+
 ## Measured results
 
 The official Evidence Inference test split yielded 1,224 eligible questions across 334 papers, including 1,218 with usable evidence annotations. All three methods used the same article, three passages and Qwen3 4B. On a Windows laptop with an RTX 3050, all inference ran locally for $0 in API fees per question. Power and hardware costs are excluded.

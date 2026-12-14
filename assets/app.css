@@ -53,3 +53,4 @@ footer{padding:24px 0;border-top:1px solid var(--rule)}
 #weave text{paint-order:stroke;stroke-width:3px;stroke:#fffef9}#weave g text{stroke:none}
 #top{isolation:isolate}
 @media(max-width:780px){.stack{font-size:13px}}
+@media(max-width:500px){#top nav{justify-content:start;gap:16px;padding-right:10px;font-size:12px;scrollbar-width:thin}.event{font-size:9px}}

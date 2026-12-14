@@ -1,0 +1,34 @@
+<main>
+<div class="heading"><div><small>Research workspace</small><h1>Compare studies</h1></div>
+<div class="tools"><select id="projects" aria-label="Research project"></select><button id="new">+ New project</button></div></div>
+<div class="layout">
+<aside>
+<div class="bar"><small id="count">Papers</small><button id="all">Select all</button></div>
+<div id="papers"></div>
+<input type="file" id="files" multiple accept=".txt,.pdf,application/pdf,text/plain" hidden>
+<button id="add">＋ Add PDF or TXT files</button>
+<button id="example">Load 3 sample trials ↗</button>
+<p>Public papers only. Up to 8 per comparison. This browser saves projects. The local server processes selected texts and stores graph links.</p>
+<div class="bar"><small>Saved reports</small></div><div id="saved"></div>
+</aside>
+<section>
+<div class="query">
+<small>01 &nbsp; / &nbsp; Ask TrialTrace</small>
+<label for="question">What would you like to compare?</label>
+<div class="ask"><textarea rows="2" id="question" maxlength="500" placeholder="Did lidocaine reduce pain compared with placebo?"></textarea><button id="parse">Extract fields →</button></div>
+<div id="fields"></div>
+<div class="bar"><span>Check the group order before running.</span><button id="compare" class="primary">Compare studies →</button></div>
+</div>
+<div id="status" role="status"></div>
+<div id="intro">
+<small>Sample collection &nbsp; / &nbsp; 03 trials</small>
+<h2>Same drug, different questions.</h2>
+<p>Explore how three trials describe lidocaine. Follow the graph from a term to the passages that mention it, then decide whether the studies can be compared.</p>
+<button id="start" class="primary">Explore sample collection →</button>
+</div>
+<div id="result" hidden></div>
+</section>
+</div>
+<dialog id="reader"><div class="bar"><small id="ref"></small><button id="close">Close ×</button></div><h3 id="title"></h3><div id="context"></div></dialog>
+<dialog id="create"><form id="projectForm"><label for="name">Project name</label><input id="name" maxlength="70" required><div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary">Create project</button></div></form></dialog>
+</main>

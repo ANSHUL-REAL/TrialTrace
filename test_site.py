@@ -8,9 +8,9 @@ class SiteTests(TestCase):
     def test_shared_navigation(self):
         html=application().decode('utf8')
         self.assertEqual(html.count('<nav '),1)
-        self.assertEqual(html.count('shadowrootmode="open"'),4)
+        self.assertEqual(html.count('shadowrootmode="open"'),5)
         self.assertNotIn('<!--desk-->',html)
-        for path in ('/','/live','/review','/benchmark','/atlas'):
+        for path in ('/','/workspace','/live','/review','/benchmark','/atlas'):
             self.assertIn('href="'+path+'"',html)
         self.assertNotIn('<base target="_blank"',html)
         self.assertEqual(html.count('<header '),1)
