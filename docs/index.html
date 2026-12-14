@@ -90,7 +90,7 @@ main{width:min(92vw,1460px);margin:auto;padding:36px 0 70px;font-size:14px}h1,h2
 <small>Sample collection &nbsp; / &nbsp; 03 trials</small>
 <h2>Same drug, different questions.</h2>
 <p>Load the question, extract the fields and compare the studies. Follow the pain link to check the highlighted passages, flag a finding and export your review.</p>
-<button id="start" class="primary">Load the film question →</button>
+<button id="start" class="primary" disabled>Load the film question →</button>
 </div>
 <div id="result" hidden></div>
 </section>
@@ -175,7 +175,7 @@ header.mast{display:flex;align-items:center;justify-content:space-between;height
 <text x="16" y="109" class="technical">SOURCE</text><text x="441" y="109" class="technical">QWEN3</text>
 </svg></div>
 <div id="activity" aria-live="polite">Compare disease control on the same paper and model. Public questions only.</div>
-<button id="run"><span>Compare document</span><span class="arrow">→</span></button>
+<button id="run" disabled><span>Compare document</span><span class="arrow">→</span></button>
 <div id="output" hidden><div class="eyeline"><span>03</span> Findings <span class="rule"></span><small id="match"></small></div>
 <div id="predictions"></div>
 <div id="verify" hidden></div>
