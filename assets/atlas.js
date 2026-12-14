@@ -26,29 +26,29 @@ function project(v){
 function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
 function render(){
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,700,570)
- for(let [x,y,a,r] of specks){ctx.globalAlpha=a*.66;dot(x,y,r*.9,'#91bcff')}
+ for(let [x,y,a,r] of specks){ctx.globalAlpha=a*.66;dot(x,y,r*.9,'#bababa')}
  ctx.globalAlpha=1
  ctx.save();ctx.translate(348,287)
  for(let i=0;i<180;i++){
    ctx.rotate(tau/180)
-   ctx.strokeStyle=i%9===0?'#92bffd88':'#a2caff45';ctx.lineWidth=.68;ctx.beginPath();ctx.moveTo(266,0);ctx.lineTo(i%9===0?275:269,0);ctx.stroke()
+   ctx.strokeStyle=i%9===0?'#bcbcbc88':'#c7c7c745';ctx.lineWidth=.68;ctx.beginPath();ctx.moveTo(266,0);ctx.lineTo(i%9===0?275:269,0);ctx.stroke()
  }
- ctx.strokeStyle='#7598cb35';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(0,0,262,0,tau);ctx.stroke()
- ctx.setLineDash([2,6]);ctx.beginPath();ctx.ellipse(0,0,340,145,-.45,0,tau);ctx.strokeStyle='#a6c5ff55';ctx.stroke()
+ ctx.strokeStyle='#96969635';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(0,0,262,0,tau);ctx.stroke()
+ ctx.setLineDash([2,6]);ctx.beginPath();ctx.ellipse(0,0,340,145,-.45,0,tau);ctx.strokeStyle='#c5c5c555';ctx.stroke()
  ctx.beginPath();ctx.ellipse(0,0,194,260,.8,0,tau);ctx.stroke();ctx.restore()
- ctx.globalCompositeOperation='lighter'
+ ctx.globalCompositeOperation='source-over'
  const pts=strands.map(s=>s.map(project))
  let n=0
  for(const curve of pts){
    ctx.lineWidth=n%5===0?1.05:.64
-   ctx.strokeStyle=n%5===0?'#689dfca0':'#426be794'
+   ctx.strokeStyle=n%5===0?'#ddddddb5':'#999999a3'
    ctx.beginPath();for(const [x,y] of curve)ctx.lineTo(x,y);ctx.stroke()
    n++
  }
  for(let j=0;j<240;j+=3){
    ctx.beginPath()
    for(let i=0;i<=64;i++){const p=pts[i%64][j];ctx.lineTo(p[0],p[1])}
-   ctx.lineWidth=.5;ctx.strokeStyle='#729eee46';ctx.stroke()
+   ctx.lineWidth=.5;ctx.strokeStyle='#9d9d9d46';ctx.stroke()
  }
  points=[]
  for(let i=0;i<64;i++){
@@ -56,26 +56,26 @@ function render(){
    for(let j=0;j<240;j+=2){
      let [x,y,z]=curve[j],weight=Math.max(.1,(z+250)/460)
      ctx.globalAlpha=weight*.8
-     ctx.fillStyle=j%12?'#5994ff':'#aacfff'
+     ctx.fillStyle=j%12?'#939393':'#cccccc'
      let r=weight*(j%12?1.15:2)
      ctx.fillRect(x-r/2,y-r/2,r,r)
    }
    const pos=curve[(i*7+85)%240]
    points.push(pos)
-   ctx.globalAlpha=.72;dot(pos[0],pos[1],1.5+Math.sqrt(keys[i].length)*.65,'#94caff')
+   ctx.globalAlpha=.72;dot(pos[0],pos[1],1.5+Math.sqrt(keys[i].length)*.65,'#c3c3c3')
  }
  ctx.globalAlpha=1
  const origin=points[active],links=new Set(keys[active].flatMap(key=>graph[key]))
  for(let index of links){
    if(index===active)continue
    let dest=points[index]
-   ctx.lineWidth=1;ctx.strokeStyle='#f880485c'
+   ctx.lineWidth=1;ctx.strokeStyle='#9797975c'
    ctx.beginPath();ctx.moveTo(...origin.slice(0,2));ctx.quadraticCurveTo(348,287,...dest.slice(0,2));ctx.stroke()
-   dot(dest[0],dest[1],2.6,'#ff9770')
+   dot(dest[0],dest[1],2.6,'#acacac')
  }
  ctx.globalCompositeOperation='source-over'
  ctx.beginPath();for(const [x,y] of pts[active])ctx.lineTo(x,y)
- ctx.lineWidth=1.9;ctx.strokeStyle='#ff8257';ctx.shadowBlur=14;ctx.shadowColor='#ff6933';ctx.stroke();ctx.shadowBlur=0
+ ctx.lineWidth=4.6;ctx.strokeStyle='#151515';ctx.stroke();ctx.lineWidth=2.2;ctx.strokeStyle='#ffffff';ctx.stroke()
  const tag=$('locator')
  tag.style.left=(origin[0]/7)+'%';tag.style.top=(origin[1]/5.7)+'%'
  tag.classList.toggle('left',origin[0]>430)

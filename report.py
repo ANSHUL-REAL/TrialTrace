@@ -35,8 +35,14 @@ def report(name):
         if arm!='graph':
             metrics['graph_minus_'+arm]=compare(rows,arm)
         index=metrics['shared_index_s']+(metrics['graph_index_s'] if arm=='graph' else 0)
+        if arm=='graph' and metrics.get('retriever')=='PaperIndex':
+            index=metrics['graph_index_s']
         metrics[arm]['amortized_seconds']=metrics[arm]['mean_seconds']+index/len(rows)
         metrics[arm]['mean_retrieval_seconds']=sum(r['arms'][arm]['retrieval'] for r in rows)/len(rows)
+        latencies=[r['arms'][arm]['seconds'] for r in rows]
+        metrics[arm]['median_seconds']=float(np.median(latencies))
+        metrics[arm]['max_seconds']=max(latencies)
+        metrics[arm]['mean_model_seconds']=metrics[arm]['mean_seconds']-metrics[arm]['mean_retrieval_seconds']
     (folder/'report.json').write_text(json.dumps(metrics,indent=2))
     return metrics
 

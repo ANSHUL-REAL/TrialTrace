@@ -14,10 +14,16 @@ eval: setup
 	$(PY) evaluate.py --name test --split test --ablate
 	$(PY) report.py test
 	$(PY) audit.py test
+	$(PY) candidate.py test2 test
+	$(PY) verify_trace.py test2 --graph
+	$(PY) ablate.py test2
 validate: setup
 	$(PY) evaluate.py --name dev --limit 50 --ablate
 	$(PY) report.py dev
 	$(PY) audit.py dev
+	$(PY) candidate.py dev2 dev
+	$(PY) verify_trace.py dev2 --graph
+	$(PY) ablate.py dev2
 smoke: start
 	$(PY) evaluate.py --name smoke --limit 2 --ablate
 test:

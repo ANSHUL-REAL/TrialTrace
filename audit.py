@@ -1,6 +1,7 @@
 """Verify every saved excerpt against the pinned corpus and publish a text-free ledger."""
 from pathlib import Path
-from dataset import fetch,load
+from dataset import fetch,load,REV
+from hashlib import sha256
 import json,gzip,sys,csv
 from collections import Counter
 
@@ -19,12 +20,14 @@ def audit(name):
     count=Counter()
     ledger=[]
     compact=[]
+    sources={}
     for q,line in zip(expected,raw):
         row=json.loads(line)
         compact.append(row)
         if row['query']!=q or row['gold']!=gold[q['PromptID']][0]:
             raise ValueError(q['PromptID'])
         text=fetch(f"txt_files/PMC{q['PMCID']}.txt").read_text(encoding='utf8')
+        sources[q['PMCID']]=sha256(text.encode('utf8')).hexdigest()
         for arm,a in row['arms'].items():
             if a['pred'] not in (-1,0,1) or (a['pred']==row['gold'])!=a['correct']:
                 raise ValueError('Inconsistent label')
@@ -47,4 +50,8 @@ def audit(name):
         writer.writerows(ledger)
     print(f"Audited {len(ledger)} predictions and {len(ledger)*3} source excerpts.")
     (root/'trace.json.gz').write_bytes(gzip.compress(json.dumps(compact,separators=(',',':')).encode(),mtime=0))
+    if metrics.get('retriever')=='PaperIndex':
+        manifest=dict(revision=REV,papers=sources,questions=len(compact),verified_excerpts=len(ledger)*3,
+                      trace_sha256=sha256((root/'trace.json.gz').read_bytes()).hexdigest())
+        (root/'sources.json').write_text(json.dumps(manifest,indent=2))
 if __name__=='__main__':audit(sys.argv[1])

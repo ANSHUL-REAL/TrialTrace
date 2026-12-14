@@ -8,13 +8,14 @@
 <main>
 <div class="ink"><section class="hero container">
 <div class="copy">
-<div class="micro eyebrow">Clinical evidence explorer</div>
-<h1>Follow the<br><em>evidence.</em></h1>
-<p>Compare two study groups, check the reported outcome, and trace the finding back to the exact passages in the trial report.</p>
-<div class="buttons"><a class="primary" href="/review">Open workspace <i>↗</i></a><a class="textlink" href="#benchmark">See results <span>↓</span></a></div>
+<div class="micro eyebrow">HydraDB <span>/</span> Prove It Hackathon</div>
+<h1>Passage atlas</h1>
+<p>Each strand represents one of 64 passages in PMC4815882. Select a passage below to read the text and inspect the terms that connect it to other sections. The shape is illustrative.</p>
+<div class="buttons"><a class="primary" href="/review">Review evidence <i>↗</i></a><a class="textlink" href="#benchmark">See benchmark <span>↓</span></a></div>
+<a class="casefile" href="/review"><span class="micro">Featured trial &nbsp; / &nbsp; PMC4815882</span><span>Did disease control differ between the simvastatin and placebo groups?</span><i>→</i></a>
 </div>
 <figure class="orbital">
-<div class="viewbar"><span class="micro">Fig. 01 &nbsp; / &nbsp; PMC4815882</span><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+<div class="viewbar"><span class="micro">Fig. 01 &nbsp; / &nbsp; Passage atlas</span><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
 <canvas id="volume" width="1400" height="1140" tabindex="0" aria-label="Interactive passage atlas. Drag to rotate, use arrow keys to change passage, or press Enter to read."></canvas>
 <div class="guide">Drag to rotate</div>
 <div id="locator"><span></span><button id="tag"></button></div>
@@ -29,14 +30,14 @@
 <section class="band" id="benchmark"><div class="container">
 <div class="status"><span class="micro" id="sample">Validation sample · 50 questions</span><span id="run">Checking test run…</span></div>
 <div class="numbers">
-<div><h2>Evidence in <em>numbers</em></h2><a class="textlink" href="/review#benchmark">Full comparison ↗</a></div>
+<div><h2>Benchmark <em>results</em></h2><a class="textlink" href="/review#benchmark">Full comparison ↗</a></div>
 <div><b id="accuracy">—</b><strong>Answer accuracy</strong><small id="base">TrialTrace vs vector RAG</small></div>
 <div><b id="hit">—</b><strong>Evidence hit rate</strong><small id="baseHit">Overlap in the top 3 excerpts</small></div>
 <div><b id="time">—</b><strong>Mean response time</strong><small>Local inference · $0 API fees</small></div>
 </div><p id="control" style="font-size:13px;margin:26px 0 0"></p></div></section>
 <section id="methods" class="container how"><div class="micro eyebrow">Inside TrialTrace</div><h2>How a finding is <em>traced</em></h2>
 <div class="mechanism"><div><div class="steps"><article><span>01 / Source</span><h3>Read the report</h3><p>SelfGraph breaks a published paper into passages and extracts named entities. Each passage keeps its original character offsets.</p></article>
-<article><span>02 / Retrieval</span><h3>Follow the links</h3><p>TrialTrace uses HydraDB to find connections through shared terms, trial groups and section headings. It compares the top three excerpts with a vector search.</p></article>
+<article><span>02 / Retrieval</span><h3>Follow the links</h3><p>TrialTrace reads each paper’s links from HydraDB once. It follows abbreviations and trial groups, then ranks passages using outcome terms, section headings and statistical language. MiniLM independently selects three passages by cosine similarity.</p></article>
 <article><span>03 / Review</span><h3>Inspect the finding</h3><p>The same local model reads both sets of excerpts. Compare its predictions and open the paper to check whether the evidence supports them.</p></article></div>
 <a class="primary" href="/live">Review a report <i>→</i></a></div>
 <figure><svg id="map" viewBox="0 0 620 510" role="img" aria-label="Report graph showing 64 passages and their links to 140 section and entity anchors"></svg>

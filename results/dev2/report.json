@@ -1,0 +1,97 @@
+{
+  "pairs": 50,
+  "vector": {
+    "accuracy": 0.54,
+    "macro_f1": 0.54724111866969,
+    "evidence_hit_at_3": 0.40816326530612246,
+    "scorable": 49,
+    "correct_with_overlap": 0.2653061224489796,
+    "mean_seconds": 0.6332208979985444,
+    "p95_seconds": 0.8277219449839321,
+    "mean_input_tokens": 466.1,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.32653061224489793,
+    "amortized_seconds": 1.0840051539998967,
+    "mean_retrieval_seconds": 0.006173206001403741,
+    "median_seconds": 0.6429621999996016,
+    "max_seconds": 0.9766876999929082,
+    "mean_model_seconds": 0.6270476919971407
+  },
+  "graph": {
+    "accuracy": 0.64,
+    "macro_f1": 0.6156967670011149,
+    "evidence_hit_at_3": 0.8367346938775511,
+    "scorable": 49,
+    "correct_with_overlap": 0.5918367346938775,
+    "mean_seconds": 0.6161154299986084,
+    "p95_seconds": 0.7997710399824426,
+    "mean_input_tokens": 518.58,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.8367346938775511,
+    "amortized_seconds": 0.81751560599776,
+    "mean_retrieval_seconds": 0.002481939997524023,
+    "median_seconds": 0.599572149978485,
+    "max_seconds": 0.9521648999652825,
+    "mean_model_seconds": 0.6136334900010844
+  },
+  "flat": {
+    "accuracy": 0.6,
+    "macro_f1": 0.5866666666666667,
+    "evidence_hit_at_3": 0.7142857142857143,
+    "scorable": 49,
+    "correct_with_overlap": 0.46938775510204084,
+    "mean_seconds": 0.6617323539988138,
+    "p95_seconds": 0.8609198249949256,
+    "mean_input_tokens": 485.52,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.6938775510204082,
+    "amortized_seconds": 1.1125166100001662,
+    "mean_retrieval_seconds": 0.009501050001126714,
+    "median_seconds": 0.6149217000056524,
+    "max_seconds": 2.727417499991134,
+    "mean_model_seconds": 0.6522313039976871
+  },
+  "graph_only": 8,
+  "vector_only": 3,
+  "split": "validation",
+  "valid_prompts": 1237,
+  "papers": 13,
+  "model": "Qwen3-4B-Q4_K_M",
+  "complete": false,
+  "shared_index_s": 22.539212800067617,
+  "graph_index_s": 10.070008799957577,
+  "retriever": "PaperIndex",
+  "source": "dev",
+  "graph_minus_vector": {
+    "accuracy": {
+      "delta": 0.1,
+      "ci95": [
+        -0.021739130434782608,
+        0.23812111801242197
+      ]
+    },
+    "evidence": {
+      "delta": 0.42857142857142855,
+      "ci95": [
+        0.23684210526315788,
+        0.6346590909090902
+      ]
+    }
+  },
+  "graph_minus_flat": {
+    "accuracy": {
+      "delta": 0.04,
+      "ci95": [
+        -0.058823529411764705,
+        0.11864406779661017
+      ]
+    },
+    "evidence": {
+      "delta": 0.12244897959183673,
+      "ci95": [
+        0.043478260869565216,
+        0.2127659574468085
+      ]
+    }
+  }
+}

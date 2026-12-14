@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrialTrace · Study desk</title>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/desk.css">
+</head><body>
+<header><a class="wordmark" href="/"><img src="/assets/mark.svg" width="34" alt="">TrialTrace</a>
+<nav><a aria-current="page" href="/">Study desk</a><a href="/review">Evidence library</a><a href="/review?run=test#benchmark">Benchmark</a><a href="/atlas">Atlas</a></nav>
+<a href="/atlas#methods" class="sponsor">HydraDB &nbsp;/&nbsp; Prove It ↗</a></header>
+<main>
+<div class="workspace">
+<div class="document">
+<div class="tools"><button id="upload"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V4h7l2 3h9v13H3zM3 10h18"/></svg>Open paper</button><button id="sample">Sample trial</button><div class="spacer"></div><button id="minus" aria-label="Reduce text size">−</button><span id="zoom">100%</span><button id="plus" aria-label="Increase text size">+</button><button id="expand" aria-label="Expand document" title="Expand report">⛶</button></div>
+<div class="stage" id="stage"><article id="paper" tabindex="0" aria-label="Source paper">
+<div class="folio"><span id="paperId">Research report</span><span>TrialTrace · Source 01</span></div>
+<div id="cover"><div id="engraving" aria-hidden="true"></div>
+<div class="rubric" id="rubric">ORIGINAL RESEARCH</div><h1 id="paperTitle">Preparing paper…</h1></div>
+<div id="content"></div></article></div>
+<div class="docfoot"><small id="location">Source document</small><a id="external" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4815882/" target="_blank" rel="noopener">Original paper ↗</a><button id="back" hidden>Back to title ↑</button></div>
+</div>
+<div class="bench">
+<div class="eyeline"><span>01</span> Research question <span class="rule"></span><button id="edit">Edit fields ✎</button></div>
+<h2 id="question"></h2>
+<button id="other" hidden></button>
+<form id="fields" hidden>
+<label>Intervention<input id="Intervention" maxlength="300" required></label>
+<label>Comparator<input id="Comparator" maxlength="300" required></label>
+<label>Outcome<input id="Outcome" maxlength="300" required></label>
+<button type="submit">Apply question →</button></form>
+<div class="eyeline trace"><span>02</span> Retrieval trace <span class="rule"></span><small id="timer">Ready</small></div>
+<div id="trace" aria-label="Comparison pipeline">
+<svg viewBox="0 0 510 142" aria-hidden="true">
+<defs><pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".68" fill="#b6b2a6"/></pattern></defs>
+<rect x="0" y="0" width="510" height="142" fill="url(#mesh)"/>
+<g id="routes" fill="none" stroke-width="1.4"><path id="gpath" d="M42 71H74C108 71 100 31 140 31H332C395 31 382 71 432 71H474"/><path id="vpath" d="M42 71H74C108 71 100 111 140 111H332C395 111 382 71 432 71H474"/></g>
+<g id="inputNode"><circle cx="41" cy="71" r="20"/><path d="M35 62h8l5 5v13H35zM38 70h7m-7 4h7" fill="none"/></g>
+<g id="graphNode"><circle cx="148" cy="31" r="17"/><path d="M142 35l6-11 6 11z" fill="none"/><circle cx="142" cy="35" r="2"/><circle cx="148" cy="24" r="2"/><circle cx="154" cy="35" r="2"/></g>
+<g id="vectorNode"><circle cx="148" cy="111" r="17"/><path d="M140 108h16m-16 4h11m-11 4h14" /></g>
+<g id="outputNode"><circle cx="466" cy="71" r="21"/><path d="M466 58v26m-13-13h26m-22-9 18 18m-18 0 18-18"/></g>
+<rect x="178" y="15" width="102" height="32" class="caption"/><rect x="178" y="95" width="102" height="32" class="caption"/>
+<text x="187" y="36">HydraDB</text><text x="187" y="116">Vector RAG</text>
+<g class="sockets" id="gSockets"></g><g class="sockets" id="vSockets"></g>
+<text x="16" y="109" class="technical">SOURCE</text><text x="441" y="109" class="technical">QWEN3</text>
+</svg></div>
+<div id="activity" aria-live="polite">Both methods use the same report and the same local model.</div>
+<button id="run"><span>Compare document</span><span class="arrow">→</span></button>
+<div id="output" hidden><div class="eyeline"><span>03</span> Findings <span class="rule"></span><small id="match"></small></div>
+<div id="predictions"></div>
+<div id="verify" hidden></div>
+<div class="evidence"><div id="citation"></div><div id="excerpt"></div><small id="why"></small><div id="definitions"></div></div>
+<button id="jump">See highlight in paper ↑</button>
+<details><summary>Inspect retrieval log</summary><ol id="log"></ol></details>
+<p class="warning">Model predictions can be wrong. Check the comparison and outcome in the source before recording a finding.</p>
+<button id="again">Run comparison again ↻</button></div>
+<div id="summary"></div>
+</div>
+</div></main>
+<footer><span>Research use only · Local inference</span><span>SelfGraph &nbsp; × &nbsp; HydraDB &nbsp; / &nbsp; Qwen3 4B</span></footer>
+<dialog id="importer"><div class="eyeline">Source document <span class="rule"></span><button id="cancel">Close ×</button></div><h2>Open a paper</h2>
+<label id="drop">Choose a PDF or TXT file<input type="file" id="file" accept=".txt,.pdf,text/plain,application/pdf"></label>
+<textarea id="pasted" placeholder="Or paste the report text here…" maxlength="100000" rows="8"></textarea>
+<p>Public reports only. PDFs need selectable text. Up to 12 MB and 80 pages. Source anchors remain in local HydraDB.</p><div id="issue" role="alert"></div>
+<button id="use">Use this report →</button></dialog>
+<script src="/assets/desk.js"></script></body></html>

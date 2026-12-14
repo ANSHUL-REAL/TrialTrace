@@ -41,20 +41,38 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
     def do_POST(self):
-        if self.path!='/analyze' or self.headers.get('Content-Type')!='application/json':
+        if self.path not in ('/analyze','/compare','/pdf') or self.headers.get('Content-Type')!=('application/pdf' if self.path=='/pdf' else 'application/json'):
             return self.send_error(400)
         if self.headers.get('Host') not in ('localhost:8765','127.0.0.1:8765') or self.headers.get('Origin') not in ('http://localhost:8765','http://127.0.0.1:8765'):
             return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length','0'))
+            if self.path=='/pdf':
+                if not 0<n<=12_000_000:return self.send_error(413)
+                from live import pdf_text
+                try:return self.send(dict(text=pdf_text(self.rfile.read(n))))
+                except Exception:return self.send(dict(error='Use an unlocked PDF with selectable text, up to 80 pages and 100,000 characters.'))
             if not 0<n<=500000:return self.send_error(413)
+            stream=self.path=='/compare'
+            if stream:
+                self.send_response(200)
+                self.send_header('Content-Type','application/x-ndjson')
+                self.send_header('Cache-Control','no-store')
+                self.end_headers()
+            def emit(event):
+                if stream:
+                    self.wfile.write(json.dumps(event).encode()+b'\n')
+                    self.wfile.flush()
             from live import run
-            result=run(json.loads(self.rfile.read(n)))
+            result=run(json.loads(self.rfile.read(n)),emit)
+        except BlockingIOError:
+            result={'error':'Another comparison is running. Please retry in a moment.'}
         except (KeyError,TypeError,AttributeError,ValueError):
             result={'error':'Check the report length, passage count and three query fields. Try again once any other review finishes.'}
         except Exception:
             result={'error':'Local inference failed. Check the HydraDB and Qwen services and try a shorter report.'}
-        self.send(result)
+        if self.path=='/compare' and 'emit' in locals():emit(dict(stage='done',**result))
+        else:self.send(result)
     def do_GET(self):
         url=urlsplit(self.path)
         if re.fullmatch(r'/assets/[a-zA-Z0-9-]+\.(woff2|json|css|svg|js)',url.path):
@@ -64,18 +82,29 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(path.read_bytes(),mime[path.suffix])
         if url.path=='/review':
             return self.send(Path('index.html').read_bytes(),'text/html')
-        if url.path=='/live':
-            return self.send(Path("live.html").read_bytes(),"text/html")
+        if url.path in ('/live','/'):
+            return self.send(Path("desk.html").read_bytes(),"text/html")
+        if url.path=='/sample':
+            return self.send(dict(source=paper('4815882'),questions=[
+                dict(id=i,query=archived('dev')[i]['query']) for i in (37,41)]))
+        if url.path=='/atlas':
+            return self.send(Path("home.html").read_bytes(),"text/html")
         if url.path=='/favicon.ico':
             self.send_response(204)
             return self.end_headers()
-        if url.path=='/':
-            return self.send(Path("home.html").read_bytes(),"text/html")
         if url.path=='/progress':
             return self.send(dict(done=progress(),total=1224))
         name=parse_qs(url.query).get('run',['dev'])[0]
         if name not in ('dev','test'):return self.send_error(404)
+        if (Path('results')/(name+'2')/'trace.json.gz').exists():
+            name+='2'
         root=Path("results")/name
+        def stats_for_run():
+            path=root/'report.json'
+            stats=json.loads(path.read_text()) if path.exists() else {}
+            control=root/'ablation.json'
+            if control.exists():stats['ablation']=json.loads(control.read_text())
+            return stats
         if url.path=='/ledger':
             p=root/'ledger.csv'
             if not p.is_file():return self.send_error(404)
@@ -86,13 +115,11 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(p.read_bytes())
             return
         if url.path=='/report':
-            p=root/'report.json'
-            return self.send(json.loads(p.read_text()) if p.exists() else {})
+            return self.send(stats_for_run())
         rows=records(name)
         if url.path=='/cases':
             data=[dict(id=i,q=r['query'],gold=r['gold'],arms={a:{k:v for k,v in arm.items() if k!='docs'} for a,arm in r['arms'].items()}) for i,r in enumerate(rows)]
-            report=root/'report.json'
-            stats=json.loads(report.read_text()) if report.exists() else {}
+            stats=stats_for_run()
             return self.send(dict(cases=data,report=stats if stats.get('pairs')==len(rows) else {}))
         if re.fullmatch(r'/case/\d+',url.path):
             index=int(url.path.split('/')[-1])

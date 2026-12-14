@@ -22,16 +22,16 @@ async function update(){
 }
 update();setInterval(update,30000)
 function draw(data){
- const blue='#224bd9',orange='#e75023',ink='#15213a'
+ const graphInk='#606060',emphasis='#101010',ink='#161616'
  const docs=data['paper:PMC4815882'],anchors=Object.entries(data).filter(([k])=>!k.startsWith('paper'))
  const xy=(i,r)=>[310+Math.cos((i-36)*Math.PI/32-.78)*r,250+Math.sin((i-36)*Math.PI/32-.78)*r]
  const path=(p,stroke,width=1,extra='')=>'<path fill="none" stroke="'+stroke+'" stroke-width="'+width+'" d="'+p+'" '+extra+'/>'
  const circ=(p,r,c,more='')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" '+more+'/>'
  const txt=(x,y,s,c=ink,cls='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" class="'+cls+'">'+s+'</text>'
  let rings='',lines='',points='',labels=''
- for(let r of [55,113,163,205,225])rings+=circ([310,250],r,'none','stroke="#c1cce8" stroke-dasharray="'+(r===205?'0':'2 4')+'"')
- for(let i=0;i<256;i++)rings+=path('M'+xy(i/4,227)+'L'+xy(i/4,i%16===0?239:i%4===0?234:230),i%16===0?ink:'#96abd8',i%4===0?1:.6)
- for(let x of [20,600])for(let y of [19,485])rings+=path('M'+(x-5)+' '+y+'h10m-5 -5v10','#92a0bd')
+ for(let r of [55,113,163,205,225])rings+=circ([310,250],r,'none','stroke="#cdcdcd" stroke-dasharray="'+(r===205?'0':'2 4')+'"')
+ for(let i=0;i<256;i++)rings+=path('M'+xy(i/4,227)+'L'+xy(i/4,i%16===0?239:i%4===0?234:230),i%16===0?ink:'#acacac',i%4===0?1:.6)
+ for(let x of [20,600])for(let y of [19,485])rings+=path('M'+(x-5)+' '+y+'h10m-5 -5v10','#a0a0a0')
  let positions=anchors.map(([key,links],j)=>{
    const p=xy((j*24.446)%64,Math.sqrt((j+.5)/anchors.length)*188)
    if(key==='entity:dcr')return [368,209]
@@ -42,23 +42,23 @@ function draw(data){
    const p=positions[i]
    for(const id of links){
      const from=xy(id,205)
-     lines+=path('M'+from+'Q'+[(p[0]+from[0]+310)/3,(p[1]+from[1]+250)/3]+' '+p,blue,links.length>2?1.05:.8,'opacity="'+(links.length>2?.39:.23)+'" class="thread p'+id+'"')
+     lines+=path('M'+from+'Q'+[(p[0]+from[0]+310)/3,(p[1]+from[1]+250)/3]+' '+p,graphInk,links.length>2?1.05:.8,'opacity="'+(links.length>2?.39:.23)+'" class="thread p'+id+'"')
    }
-   points+=circ(p,Math.min(7,1.2+links.length*.82),key.startsWith('section')?'#142858':blue)
+   points+=circ(p,Math.min(7,1.2+links.length*.82),key.startsWith('section')?'#292929':graphInk)
  })
  for(const id of docs){
    const p=xy(id,205),n=anchors.filter(([k,s])=>s.includes(id)).length
-   points+=circ(p,Math.min(7,2+n*.52),blue,'data-id="'+id+'" class="point" stroke="#f9f9f5" stroke-width="1"')
+   points+=circ(p,Math.min(7,2+n*.52),graphInk,'data-id="'+id+'" class="point" stroke="#fafafa" stroke-width="1"')
  }
  const hot=[xy(36,205),[368,209],[267,301]]
- labels+=path('M'+hot[0]+'L'+hot[1]+'L'+xy(37,205)+'L'+hot[2]+'L'+hot[0],orange,2.3)
+ labels+=path('M'+hot[0]+'L'+hot[1]+'L'+xy(37,205)+'L'+hot[2]+'L'+hot[0],emphasis,2.3)
  labels+=path('M'+hot[0]+'l44 -44h74M368 209l-47 -47H106M267 301l-79 79H60',ink,1)
  for(const point of [...hot,xy(37,205)]){
-   labels+=circ(point,13,'none','class="pulse" stroke="'+orange+'" stroke-width="1.4"')
-   labels+=circ(point,7,orange,'stroke="#fff" stroke-width="2"')
+   labels+=circ(point,13,'none','class="pulse" stroke="'+emphasis+'" stroke-width="1.4"')
+   labels+=circ(point,7,emphasis,'stroke="#ffffff" stroke-width="2"')
  }
  function tag(x,y,w,title,subtitle){
-   return '<rect x="'+x+'" y="'+y+'" rx="4" width="'+w+'" height="51" fill="#fff" stroke="#cdd5e6"/>'+txt(x+12,y+18,title,blue,'tag')+txt(x+12,y+38,subtitle)
+   return '<rect x="'+x+'" y="'+y+'" rx="4" width="'+w+'" height="51" fill="#ffffff" stroke="#d5d5d5"/>'+txt(x+12,y+18,title,graphInk,'tag')+txt(x+12,y+38,subtitle)
  }
  labels+=tag(430,15,165,'PASSAGE 36','Reported outcomes')+tag(9,111,174,'ENTITY / DCR','Disease control rate')+tag(23,380,161,'SECTION','Results · Efficacy')
  $('map').innerHTML=rings+lines+points+labels
