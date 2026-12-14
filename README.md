@@ -86,6 +86,14 @@ Each query time adds the saved retrieval measurement to the revised generation m
 3. Open [Evidence library](http://127.0.0.1:8765/review?run=test), choose **Vector wins vs graph**, and show a failure. Open [Benchmark](http://127.0.0.1:8765/benchmark) for both controls, source offsets, cost and latency.
 4. Open [Atlas](http://127.0.0.1:8765/atlas) to explore the 64 passages in PMC4815882. The shape is illustrative. Each strand is one passage. Arrow keys navigate and Enter opens the text. The cover engraving on the desk is decorative.
 
+## Live demo server
+
+For a supervised demo, run HydraDB and Qwen3 as described below. Start a temporary HTTPS tunnel with `cloudflared tunnel --url http://127.0.0.1:8766`. In a second terminal run `python public_server.py HOSTNAME` with the assigned hostname only, without the scheme or path. Wait for the model, graph indexes and encoder to warm up, then open the HTTPS address in a browser. The address expires when the tunnel ends. Keep the host awake and stop both processes after the demo.
+
+The workspace accepts new questions about three published studies. The study desk compares retrieval methods on PMC4815882. Each request sends paper IDs or uses the fixed desk article. The server reuses indexes and runs fresh predictions. The evidence library and benchmark display archived runs. Use public research questions only. The host and tunnel process requests, and the browser stores projects. Run the local version on port 8765 to import papers.
+
+The public process binds to loopback on 8766 and limits request size, connections and inference requests. It handles one inference job at a time. Keep the local viewer, model and database ports private. For unattended hosting, use a dedicated machine with managed access and per-client quotas.
+
 ## MacBook and browser access
 
 From the extracted project directory, run `python3 viewer.py` with Python 3.12 and open [TrialTrace](http://127.0.0.1:8765/). This works as a saved-results viewer with the standard library. Internet access is needed for first-time article retrieval. The native model and database bootstrap currently targets Windows with WSL or Linux x64. For a live Mac browser demo, run the full stack on a configured host and forward port 8765 over an authorized SSH connection (`ssh -N -L 8765:127.0.0.1:8765 user@host`). Keep the model and database private. The Mac then uses the same localhost URL. No hosted service is included.

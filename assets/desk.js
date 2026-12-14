@@ -216,7 +216,8 @@ async function compare(){
   $('trace').scrollIntoView({block:'nearest'});
   const start=performance.now(), timer=setInterval(()=>say('timer',((performance.now()-start)/1000).toFixed(1)+' s'),100);
   try{
-    const res=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,...query})});
+    const input=document.documentElement.hasAttribute('data-hosted')?{...query}:{source,...query};
+    const res=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
     if(!res.ok)throw Error('Start the local viewer on port 8765 and retry.');
     const reader=res.body.getReader(),decoder=new TextDecoder();
     let pending='',finished=false;

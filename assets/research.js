@@ -230,7 +230,8 @@ export async function mount(root){
   const papers=project.papers.filter(p=>p.use)
   if(!papers.length||papers.length>8)throw Error('Select one to eight papers.')
   if(fields.some(f=>!project.fields[f]))throw Error('Extract or enter the intervention, comparator and outcome.')
-  const report=await post('/research',{fields:project.fields,texts:papers.map(p=>p.text)})
+  const inputs=document.documentElement.hasAttribute('data-hosted')?{ids:papers.map(p=>p.pmc)}:{texts:papers.map(p=>p.text)}
+  const report=await post('/research',{fields:project.fields,...inputs})
   report.date=new Date().toISOString();report.question=project.question
   report.rows.forEach((r,i)=>{
    if(r.digest!==papers[i].id)throw Error('Source digest mismatch.')

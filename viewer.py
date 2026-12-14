@@ -31,6 +31,11 @@ def records(name):
     if not path.exists():
         compact=root/'trace.json.gz'
         return archived(name) if compact.exists() else []
+    stat=path.stat()
+    return read_pairs(path,stat.st_mtime_ns,stat.st_size)
+
+@functools.lru_cache(maxsize=3)
+def read_pairs(path,modified,size):
     rows=[]
     with path.open(encoding='utf8') as f:
         for line in f:
@@ -47,6 +52,16 @@ def progress():
     return sum(l.endswith(b'\n') for l in root.open('rb')) if root.exists() else len(records('test'))
 
 class Handler(BaseHTTPRequestHandler):
+    def trusted(self):
+        return self.headers.get('Host') in ('localhost:8765','127.0.0.1:8765') and self.headers.get('Origin') in ('http://localhost:8765','http://127.0.0.1:8765')
+
+    def payload(self):
+        return json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+
+    def research(self):
+        import research
+        return research.run(self.payload())
+
     def send(self,content,mime='application/json'):
         raw=content if isinstance(content,bytes) else json.dumps(content).encode()
         self.send_response(200)
@@ -59,14 +74,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path not in ('/analyze','/compare','/pdf','/research') or self.headers.get('Content-Type')!=('application/pdf' if self.path=='/pdf' else 'application/json'):
             return self.send_error(400)
-        if self.headers.get('Host') not in ('localhost:8765','127.0.0.1:8765') or self.headers.get('Origin') not in ('http://localhost:8765','http://127.0.0.1:8765'):
+        if not self.trusted():
             return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length','0'))
             if self.path=='/research':
                 if not 0<n<=4_000_000:return self.send_error(413)
-                import research
-                return self.send(research.run(json.loads(self.rfile.read(n))))
+                return self.send(self.research())
             if self.path=='/pdf':
                 if not 0<n<=12_000_000:return self.send_error(413)
                 from live import pdf_text
@@ -84,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(json.dumps(event).encode()+b'\n')
                     self.wfile.flush()
             from live import run
-            result=run(json.loads(self.rfile.read(n)),emit)
+            result=run(self.payload(),emit)
         except BlockingIOError:
             result={'error':'Another comparison is running. Please retry in a moment.'}
         except (KeyError,TypeError,AttributeError,ValueError):

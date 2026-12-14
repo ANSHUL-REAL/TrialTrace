@@ -22,7 +22,7 @@ Question: """+question
     payload=dict(prompt="<|im_start|>user\n"+prompt+" /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
         temperature=0,seed=17,n_predict=128,cache_prompt=False,
         grammar=r'''root ::= phrase "," phrase "," phrase
-phrase ::= "\"" [^"\\\n]* "\""''')
+phrase ::= "\"" [^"\\\x00-\x1f]{0,120} "\""''')
     req=urllib.request.Request('http://127.0.0.1:8092/completion',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=90) as r:
         values=json.loads('['+json.load(r)['content']+']')
@@ -102,14 +102,24 @@ def cautions(q,docs):
         warnings.append('Possible combination therapy or multiple arms. Verify which groups the result compares.')
     return warnings
 
-async def analyze(texts,q):
+async def analyze(texts,q,indices=None):
     start=time.perf_counter()
     db=connect()
     try:
-        sources=[await SourceIndex.create(text,db) for text in texts]
+        sources=[]
+        for text in texts:
+            key=document_id(text)
+            src=indices.get(key) if indices is not None else None
+            if src is None:
+                src=await SourceIndex.create(text,db)
+                if indices is not None:indices[key]=src
+            sources.append(src)
         keys=set().union(*(terms(q[f]) for f in FIELDS))
         if len(keys)>32:raise ValueError('Query too broad')
         hits=await bridge(db,sources,keys)
+    except Exception:
+        if indices is not None:indices.clear()
+        raise
     finally:
         await db.close()
     graph_time=time.perf_counter()-start
@@ -127,7 +137,7 @@ async def analyze(texts,q):
     return dict(rows=rows,paths=paths,refs=refs,summary=conclusion(rows),graphSeconds=graph_time,
                 seconds=time.perf_counter()-start,apiUSD=0,model='Qwen3 4B',fields=q)
 
-def run(payload):
+def run(payload,*,indices=None):
     if not lock.acquire(blocking=False):raise BlockingIOError()
     try:
         if payload.get('action')=='parse':
@@ -141,6 +151,6 @@ def run(payload):
             raise ValueError('Invalid paper set')
         if len(set(texts))!=len(texts) or any(not terms(v) or len(v)>180 for v in q.values()) or terms(q[FIELDS[0]])==terms(q[FIELDS[1]]):
             raise ValueError('Invalid fields or duplicates')
-        return asyncio.run(analyze(texts,q))
+        return asyncio.run(analyze(texts,q,indices))
     finally:
         lock.release()
