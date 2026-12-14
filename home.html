@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrialTrace — Clinical trial evidence review</title>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home.css"></head>
+<body class="atlas">
+<link rel="stylesheet" href="/assets/atlas.css">
+<header class="mast"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">TrialTrace</a><nav><a href="/review">Evidence review</a><a href="/review#benchmark">Benchmark</a><a href="#methods">Methods</a></nav><a class="open" href="/live">New review <i>↗</i></a></header>
+<main>
+<div class="ink"><section class="hero container">
+<div class="copy">
+<div class="micro eyebrow">Clinical evidence explorer</div>
+<h1>Follow the<br><em>evidence.</em></h1>
+<p>Compare two study groups, check the reported outcome, and trace the finding back to the exact passages in the trial report.</p>
+<div class="buttons"><a class="primary" href="/review">Open workspace <i>↗</i></a><a class="textlink" href="#benchmark">See results <span>↓</span></a></div>
+</div>
+<figure class="orbital">
+<div class="viewbar"><span class="micro">Fig. 01 &nbsp; / &nbsp; PMC4815882</span><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+<canvas id="volume" width="1400" height="1140" tabindex="0" aria-label="Interactive passage atlas. Drag to rotate, use arrow keys to change passage, or press Enter to read."></canvas>
+<div class="guide">Drag to rotate</div>
+<div id="locator"><span></span><button id="tag"></button></div>
+</figure></section>
+<div class="rail container">
+<div class="stepper"><button id="prev" aria-label="Previous passage">←</button><button id="next" aria-label="Next passage">→</button></div>
+<div class="readout"><div class="micro" id="passage">Passage 36</div><span id="section">Results / Efficacy</span></div>
+<div id="ticks" role="group" aria-label="Select a passage"></div>
+<button id="inspect">Read passage <span>↗</span></button>
+</div></div>
+<dialog id="reader"><div class="viewbar"><span class="micro">Source / PMC4815882</span><button id="dismiss" aria-label="Close">×</button></div><h2 id="paperSection"></h2><p id="excerpt"></p><div id="terms"></div><div class="viewbar"><button id="earlier">← Previous</button><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4815882/" target="_blank" rel="noopener">Full paper ↗</a><button id="later">Next →</button></div></dialog>
+<section class="band" id="benchmark"><div class="container">
+<div class="status"><span class="micro" id="sample">Validation sample · 50 questions</span><span id="run">Checking test run…</span></div>
+<div class="numbers">
+<div><h2>Evidence in <em>numbers</em></h2><a class="textlink" href="/review#benchmark">Full comparison ↗</a></div>
+<div><b id="accuracy">—</b><strong>Answer accuracy</strong><small id="base">TrialTrace vs vector RAG</small></div>
+<div><b id="hit">—</b><strong>Evidence hit rate</strong><small id="baseHit">Overlap in the top 3 excerpts</small></div>
+<div><b id="time">—</b><strong>Mean response time</strong><small>Local inference · $0 API fees</small></div>
+</div><p id="control" style="font-size:13px;margin:26px 0 0"></p></div></section>
+<section id="methods" class="container how"><div class="micro eyebrow">Inside TrialTrace</div><h2>How a finding is <em>traced</em></h2>
+<div class="mechanism"><div><div class="steps"><article><span>01 / Source</span><h3>Read the report</h3><p>SelfGraph breaks a published paper into passages and extracts named entities. Each passage keeps its original character offsets.</p></article>
+<article><span>02 / Retrieval</span><h3>Follow the links</h3><p>TrialTrace uses HydraDB to find connections through shared terms, trial groups and section headings. It compares the top three excerpts with a vector search.</p></article>
+<article><span>03 / Review</span><h3>Inspect the finding</h3><p>The same local model reads both sets of excerpts. Compare its predictions and open the paper to check whether the evidence supports them.</p></article></div>
+<a class="primary" href="/live">Review a report <i>→</i></a></div>
+<figure><svg id="map" viewBox="0 0 620 510" role="img" aria-label="Report graph showing 64 passages and their links to 140 section and entity anchors"></svg>
+<figcaption><span><b>Fig. 02</b> &nbsp; PMC4815882</span><span id="hint">64 passages · 140 anchors</span></figcaption>
+</figure></div></section>
+</main><footer class="container"><span>TrialTrace &nbsp; / &nbsp; Research use only</span><a href="https://github.com/jayded/evidence-inference" target="_blank" rel="noopener">Evidence Inference 2.0 ↗</a></footer>
+<script src="/assets/home.js"></script><script src="/assets/atlas.js"></script></body></html>
+

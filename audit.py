@@ -1,7 +1,7 @@
 """Verify every saved excerpt against the pinned corpus and publish a text-free ledger."""
 from pathlib import Path
 from dataset import fetch,load
-import json,hashlib,sys,csv
+import json,gzip,sys,csv
 from collections import Counter
 
 def audit(name):
@@ -18,8 +18,10 @@ def audit(name):
     if len(raw)!=metrics['pairs']:raise ValueError('Missing predictions')
     count=Counter()
     ledger=[]
+    compact=[]
     for q,line in zip(expected,raw):
         row=json.loads(line)
+        compact.append(row)
         if row['query']!=q or row['gold']!=gold[q['PromptID']][0]:
             raise ValueError(q['PromptID'])
         text=fetch(f"txt_files/PMC{q['PMCID']}.txt").read_text(encoding='utf8')
@@ -33,6 +35,7 @@ def audit(name):
             for d in a['docs']:
                 if not d['text'].strip() or text[d['start']:d['end']]!=d['text']:
                     raise ValueError('Broken provenance '+q['PMCID'])
+                del d['text']
             count[arm]+=a['correct']
             offsets=' '.join(f"{d['start']}-{d['end']}" for d in a['docs'])
             ledger.append([q['PMCID'],q['PromptID'],arm,row['gold'],a['pred'],hit,offsets,a['seconds'],a['tokens'],0])
@@ -43,4 +46,5 @@ def audit(name):
         writer.writerow(['PMCID','PromptID','method','reference','prediction','overlap','passage_offsets','seconds','input_tokens','api_usd'])
         writer.writerows(ledger)
     print(f"Audited {len(ledger)} predictions and {len(ledger)*3} source excerpts.")
+    (root/'trace.json.gz').write_bytes(gzip.compress(json.dumps(compact,separators=(',',':')).encode(),mtime=0))
 if __name__=='__main__':audit(sys.argv[1])

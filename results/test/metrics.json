@@ -1,0 +1,45 @@
+{
+  "pairs": 1224,
+  "vector": {
+    "accuracy": 0.5776143790849673,
+    "macro_f1": 0.5784610519915431,
+    "evidence_hit_at_3": 0.3464696223316913,
+    "scorable": 1218,
+    "correct_with_overlap": 0.23070607553366174,
+    "mean_seconds": 0.4999707466505403,
+    "p95_seconds": 0.7021596000107818,
+    "mean_input_tokens": 435.5049019607843,
+    "api_usd_per_question": 0
+  },
+  "graph": {
+    "accuracy": 0.6584967320261438,
+    "macro_f1": 0.6590808738959751,
+    "evidence_hit_at_3": 0.645320197044335,
+    "scorable": 1218,
+    "correct_with_overlap": 0.4367816091954023,
+    "mean_seconds": 0.6231267852130663,
+    "p95_seconds": 0.8682645500026409,
+    "mean_input_tokens": 483.81535947712416,
+    "api_usd_per_question": 0
+  },
+  "flat": {
+    "accuracy": 0.6699346405228758,
+    "macro_f1": 0.6698516434849258,
+    "evidence_hit_at_3": 0.6559934318555009,
+    "scorable": 1218,
+    "correct_with_overlap": 0.4482758620689655,
+    "mean_seconds": 0.529039563561835,
+    "p95_seconds": 0.761989314995298,
+    "mean_input_tokens": 480.8227124183006,
+    "api_usd_per_question": 0
+  },
+  "graph_only": 202,
+  "vector_only": 103,
+  "split": "test",
+  "valid_prompts": 1224,
+  "papers": 334,
+  "model": "Qwen3-4B-Q4_K_M",
+  "complete": true,
+  "shared_index_s": 614.1153460002679,
+  "graph_index_s": 106.31684989959467
+}
