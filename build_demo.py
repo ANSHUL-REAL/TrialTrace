@@ -1,4 +1,4 @@
-"""Build the read-only GitHub Pages experience from audited snapshots."""
+"""Build the GitHub Pages demo with optional live inference and exact replay."""
 from pathlib import Path
 import json, shutil
 from viewer import application, archived
@@ -21,22 +21,28 @@ for split in ['test','dev']:
     shutil.copyfile(path/'trace.json.gz',out/(split+'.gz'))
     shutil.copyfile(path/'ledger.csv',out/(split+'.csv'))
 html=application().decode().replace('/assets/','./')
-html=html.replace('<a href="/live">Study desk</a>','<a href="/film">Video</a>').replace('href="/live">Explore one trial ↗','href="/film">Watch demo · 1:58 ↗').replace('Compare studies <span>','Explore review <span>')
+html=html.replace('<a href="/live">Study desk</a>','<a href="/live">Study desk</a><a href="/film">Video</a>').replace('href="/live">Explore one trial ↗','href="/film">Watch demo · 1:58 ↗').replace('Compare studies <span>','Try the demo <span>')
 html=html.replace('href="/#method">HydraDB &nbsp;/&nbsp; Prove It','href="https://github.com/ANSHUL-REAL/TrialTrace">GitHub &nbsp; ↗')
-html=html.replace('Clinical research &nbsp; / &nbsp; Evidence review','Interactive demo &nbsp; / &nbsp; Saved results')
-html=html.replace('href="/workspace">Workspace','href="/workspace">Sample review')
-html=html.replace('<div id="desk" hidden>'+html.split('<div id="desk" hidden>')[1].split('<div id="library" hidden>')[0],'''<main class="wide" id="film" hidden>
+html=html.replace('Clinical research &nbsp; / &nbsp; Evidence review','Interactive demo &nbsp; / &nbsp; Public trials')
+
+html=html.replace('<div id="desk" hidden>','''<main class="wide" id="film" hidden>
 <section style="padding:22px 0;text-align:center">
 <video style="display:block;width:min(100%,1320px);max-height:75vh;background:#092623;margin:0 auto 18px" controls playsinline preload="metadata" poster="cover.jpg" src="demo.mp4"></video>
-<a href="demo.mp4" download>Download film ↓</a> &nbsp; / &nbsp; <a href="demo.srt" download>Captions ↓</a> &nbsp; / &nbsp; <a href="/workspace">Explore the sample review →</a>
-</section></main>
+<a href="demo.mp4" download>Download film ↓</a> &nbsp; / &nbsp; <a href="demo.srt" download>Captions ↓</a> &nbsp; / &nbsp; <a href="/workspace">Compare three trials →</a> &nbsp; / &nbsp; <a href="/live">Test graph vs vector →</a>
+</section></main><div id="desk" hidden>
 ''')
-html=html.replace('href="/live"','href="/workspace"').replace('Review a report','Explore review')
+html=html.replace('href="/live"','href="#/live"').replace('Review a report','Explore review')
 html=html.replace('href="/benchmark"','href="#/benchmark"').replace('href="/workspace"','href="#/workspace"').replace('href="/review"','href="#/review"').replace('href="/atlas"','href="#/atlas"').replace('href="/film"','href="#/film"').replace('href="/"','href="#/"')
-html=html.replace('<div class="heading"><div><small>Research workspace</small><h1>Compare studies</h1></div>', '''<div class="heading"><div><small>Three public trials / Saved model output</small><h1>Compare studies</h1>
-<p>Explore the recorded comparison. Select a shared term, inspect passages, add review notes and export your report. Edits stay in this tab.</p>
-<a href="https://github.com/ANSHUL-REAL/TrialTrace#run-trialtrace">Run the full app for uploads and new questions ↗</a></div>''')
-html=html.replace('<div class="surface research">','''<div class="surface research"><style>.research .heading .tools,.research aside>button,.research aside>p,.research aside .bar,.research #parse,.research .query>.bar,.research #intro,.research #saved{display:none!important}.research .query{padding:20px}.research #fields{margin-bottom:0}.research #question{resize:none}.research .source{cursor:default}</style>''')
+html=html.replace('<html lang','<html data-hosted lang')
+html=html.replace('<button id="upload"','<button style="display:none" id="upload"').replace('<button id="add"','<button style="display:none" id="add"')
+html=html.replace('Public papers only. Up to 8 per comparison. This browser saves projects. The local server processes selected texts and stores graph links.',
+    'Questions go to the demo server when online. Use public information only. Notes stay in this browser. When offline, the film examples use recorded results.')
+html=html.replace('Explore how three trials describe lidocaine. Follow the graph from a term to the passages that mention it, then decide whether the studies can be compared.', 'Load the question, extract the fields and compare the studies. Follow the pain link to check the highlighted passages, flag a finding and export your review.')
+html=html.replace('Research workspace','01 &nbsp; / &nbsp; Three trials').replace('Explore sample collection →','Load the film question →')
+html=html.replace('Check the group order before running.','Check the fields, then compare all three trials.')
+html=html.replace('Research use only · Local inference','Public demo · No personal data · Recorded fallback')
+html=html.replace('Both methods use the same report and the same local model.','Compare disease control on the same paper and model. Public questions only.')
+html=html.replace('</head>','<style>@media(min-width:1041px){#top nav{gap:clamp(12px,1.7vw,32px)}}</style></head>')
 write('index.html',html)
 write('data.js',"""const base='"""+BASE+"""'
 const memo=new Map()
@@ -69,7 +75,7 @@ export async function data(path){
  return value
 }
 """)
-s=read('assets/app.js').replace("'/live':'desk'","'/film':'film'").replace(" desk:()=>import('./desk.js'),","")
+s=read('assets/app.js').replace("'/live':'desk'","'/live':'desk','/film':'film'")
 s=s.replace("const url=new URL(location.href)","const url=new URL(location.hash.slice(1)||'/',location.origin)").replace('const view=routes[url.pathname]',"""const view=routes[url.pathname]||'intro'
  if(view!=='film')$('film').querySelector('video').pause()""").replace('if(a.pathname===url.pathname)','if(a.hash.slice(1)===url.pathname)')
 s=s[:s.index("document.addEventListener('click'")]+"""window.addEventListener('hashchange',show)
@@ -90,34 +96,9 @@ write('library.js',"import {data} from './data.js'\n"+s)
 s=read('assets/home.js').replace('const get=async path=>(await fetch(path)).json()','const get=data')
 write('home.js',"import {data} from './data.js'\n"+s)
 write('atlas.js',read('assets/atlas.js'))
-s=read('assets/research.js')
-s=s[:s.index(' function save()')]+' function save(){}\n'+s[s.index(' function context('):]
-s=s[:s.index(" $('fields').innerHTML")]+"""
- $('close').onclick=()=>$('reader').close()
- $('intro').hidden=true
- $('status').textContent='Loading three published papers…'
- try{
- const r=await data('review.json')
- const papers=await Promise.all(r.sources.map(async p=>{
-  const text=await data('/paper/'+p.pmc)
-  if(await digest(text)!==p.id)throw Error('Source mismatch')
-  return {...p,text}
- }))
- project={papers,name:'Sample review'}
- $('papers').innerHTML=papers.map(p=>'<div class="source"><div><b>PMC'+p.pmc+'</b>'+esc(p.title)+'</div></div>').join('')
- $('question').value=r.question;$('question').readOnly=true
- $('fields').innerHTML=fields.map(f=>'<label>'+f+'<input readonly value="'+esc(r.fields[f])+'"></label>').join('')
- for(const row of r.rows){
-  const p=papers.find(p=>p.id===row.digest)
-  for(const d of row.docs)d.text=Array.from(p.text).slice(d.start,d.end).join('')
- }
- $('status').textContent='Saved comparison · open any passage to check the original text.'
- display(r)
- }catch(error){
- $('status').textContent='Could not load the pinned source papers. Check network access to raw.githubusercontent.com or watch the demo.'
- console.error(error)
- }
-}
-"""
-s=s.replace("  result.scrollIntoView({block:'start'})","")
-write('research.js',"import {data} from './data.js'\n"+s)
+write('showcase.js',read('assets/showcase.js'))
+for page in ['research','desk']:
+    s=read('assets/'+page+'.js')
+    s=s.replace('Opening local research services…','Comparing retrieval methods…')
+    s=s.replace('href="/review?run=test#benchmark','href="#/benchmark').replace('href="/review?', 'href="#/review?')
+    write(page+'.js',"import {request as fetch} from './showcase.js'\n"+s)

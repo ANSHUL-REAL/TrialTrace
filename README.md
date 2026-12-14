@@ -12,7 +12,14 @@ A systematic reviewer sees three papers that mention the same drug. One measures
 
 TrialTrace helps the reviewer make that decision. Start with the intervention, comparator and outcome. Follow shared terms to the passages behind each prediction. Check the comparison in context, mark exclusions and export a report with citations and reviewer notes.
 
-**Try it in a minute.** Open the [three-paper review](https://anshul-real.github.io/TrialTrace/#/workspace), choose **pain**, expand a study and open a numbered passage. Inspect the multi-arm warning, add a note and export the report. The public demo uses recorded model outputs. It loads original articles from the pinned Evidence Inference release. Edits stay in the current tab. Run locally for uploads, new questions and persistent projects.
+### Follow the film in your browser
+
+1. Open the [workspace](https://anshul-real.github.io/TrialTrace/#/workspace). Choose **Load the film question**, **Extract fields**, then **Compare studies**.
+2. Follow **pain** to a study. Choose **Read in context**. Check whether discomfort from a spray and pain during a procedure are the same outcome.
+3. Select **Needs checking**, add a note and export the report. Notes and saved reports stay in your browser.
+4. Open the [study desk](https://anshul-real.github.io/TrialTrace/#/live) and choose **Compare document**. Check disease control against the expert label. Follow the numbered citations and open the [benchmark](https://anshul-real.github.io/TrialTrace/#/benchmark).
+
+**Live inference** uses the temporary demo server. When it is unavailable, **Recorded replay** restores the film examples with original timings. New questions require a running server. The browser fetches the original papers from the pinned Evidence Inference release. Only use public questions. Run locally to upload documents.
 
 ## What changes for a reviewer
 
@@ -93,6 +100,8 @@ For a supervised demo, run HydraDB and Qwen3 as described below. Start a tempora
 The workspace accepts new questions about three published studies. The study desk compares retrieval methods on PMC4815882. Each request sends paper IDs or uses the fixed desk article. The server reuses indexes and runs fresh predictions. The evidence library and benchmark display archived runs. Use public research questions only. The host and tunnel process requests, and the browser stores projects. Run the local version on port 8765 to import papers.
 
 The public process binds to loopback on 8766 and limits request size, connections and inference requests. It handles one inference job at a time. Keep the local viewer, model and database ports private. For unattended hosting, use a dedicated machine with managed access and per-client quotas.
+
+The Pages client uses a time-limited endpoint in `assets/showcase.js`. To rotate it, update the endpoint and expiry, run `python build_demo.py`, and publish the generated docs. The public server allows the Pages origin for inference. To refresh the desk replays, run `python capture_desk.py` while the local viewer is running. It records both comparisons without copying article text.
 
 ## MacBook and browser access
 

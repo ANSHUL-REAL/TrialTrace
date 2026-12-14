@@ -58,7 +58,7 @@ function reset(){
   $('log').replaceChildren();$('verify').hidden=true;
   root.querySelectorAll('#trace .on').forEach(node=>node.classList.remove('on','finished'));
   $('output').hidden=true;$('run').hidden=false;
-  say('timer','Ready');say('activity','Both methods use the same report and the same local model.');
+  say('timer','Ready');say('activity',document.documentElement.hasAttribute('data-hosted')?'Use public questions only. Recorded examples are available if the server is offline.':'Both methods use the same report and the same local model.');
   render();
 }
 function editing(on){
@@ -205,7 +205,7 @@ function stage(e){
     }
     case 'prediction':$(e.method[0]+'path').classList.add('finished');break;
     case 'done':
-      on('outputNode');arms=e.arms;say('timer',e.elapsed.toFixed(2)+' s total');
+      on('outputNode');arms=e.arms;say('timer',(e.replay?'Recorded replay · ':document.documentElement.hasAttribute('data-hosted')?'Live · ':'')+e.elapsed.toFixed(2)+' s total');
       say('activity',e.passages+' passages · '+e.anchors+' anchors · '+(e.cached?'cached index':ms(e.index_s)+' indexing')+' · $0 API fees');
       findings();return true;
   }

@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from viewer import Handler, ThreadingHTTPServer, application, paper, archived
 
 PAPERS=('4893393','5426394','4602159')
+PAGES='https://anshul-real.github.io'
 indices={}
 window=deque()
 guard=threading.Lock()
@@ -45,7 +46,16 @@ class Public(Handler):
     def log_message(self,*args):pass
 
     def trusted(self):
-        return self.headers.get('Host')==self.server.domain and self.headers.get('Origin')=='https://'+self.server.domain
+        return self.headers.get('Host')==self.server.domain and self.headers.get('Origin') in (PAGES,'https://'+self.server.domain)
+
+    def do_OPTIONS(self):
+        if not self.trusted() or self.path not in ('/research','/compare'):
+            return self.send_error(403)
+        self.send_response(204)
+        self.send_header('Access-Control-Allow-Methods','POST')
+        self.send_header('Access-Control-Allow-Headers','Content-Type')
+        self.send_header('Access-Control-Max-Age','600')
+        self.end_headers()
 
     def do_POST(self):
         if not self.trusted():return self.send_error(403)
@@ -98,6 +108,9 @@ class Public(Handler):
         self.wfile.write(raw)
 
     def end_headers(self):
+        if self.headers.get('Origin')==PAGES:
+            self.send_header('Access-Control-Allow-Origin',PAGES)
+            self.send_header('Vary','Origin')
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")

@@ -38,7 +38,7 @@ function reportHTML(report,docs,name){
    '<h3>'+esc(row.label)+'</h3><p>'+esc([...row.missing,...(row.cautions||[])].join(' '))+'</p><p>Reviewer notes · '+esc(row.notes||'None')+'</p>'+
    row.docs.map(d=>'<small>'+esc(d.section)+' · P'+d.index+' · characters ['+d.start+', '+d.end+') · '+esc(d.path.join(' / '))+'</small><blockquote>'+esc(d.text)+'</blockquote>').join('')+
    '<small>Text SHA-256 · '+esc(row.digest)+'</small></section>'
- }).join('')+'<footer>SelfGraph / HydraDB / '+esc(report.model)+' · '+report.seconds.toFixed(2)+' s for paper comparison · $0 API fees · Research use only</footer></html>'
+ }).join('')+'<footer>SelfGraph / HydraDB / '+esc(report.model)+' · '+(report.mode?esc(report.mode)+' · ':'')+report.seconds.toFixed(2)+' s for paper comparison · $0 API fees · Research use only</footer></html>'
 }
 
 export async function mount(root){
@@ -126,10 +126,11 @@ export async function mount(root){
   const result=$('result')
   $('intro').hidden=true;result.hidden=false
   const name=i=>esc(ref(docs[i],i))
-  result.innerHTML='<div class="summary"><small>02 &nbsp; / &nbsp; Review · '+esc(fmt(report.date))+'</small><h2>'+esc(report.summary)+'</h2><b>'+esc(report.fields.Outcome)+' · '+esc(report.fields.Intervention)+' vs '+esc(report.fields.Comparator)+'</b><p>'+esc(caveat)+'</p><div class="tools"><button id="html">Export report ↗</button><button id="json">Download JSON ↓</button><span>'+report.seconds.toFixed(2)+' s · $0 API</span></div></div>'+
+  result.innerHTML='<div class="summary"><small>02 &nbsp; / &nbsp; Review · '+esc(fmt(report.date))+'</small><h2>'+esc(report.summary)+'</h2><b>'+esc(report.fields.Outcome)+' · '+esc(report.fields.Intervention)+' vs '+esc(report.fields.Comparator)+'</b><p>'+esc(caveat)+'</p><div class="tools"><button id="html">Export report ↗</button><button id="json">Download JSON ↓</button><span>'+(report.mode?esc(report.mode)+' · ':'')+report.seconds.toFixed(2)+' s · $0 API</span></div></div>'+
    '<h3>Shared terms in HydraDB</h3><div class="paths">'+(report.paths.map((b,i)=>'<button data-path="'+i+'">'+esc(b.term)+' · '+Object.keys(b.papers).length+' studies</button>').join('')||'No shared question terms found.')+'</div><div id="bridge"></div>'+
    '<div class="matrix"><table><thead><tr><th>Study</th><th>Model prediction</th><th>Review</th></tr></thead><tbody>'+report.rows.map((r,i)=>'<tr><td><button data-row="'+i+'">'+name(i)+' · '+esc(docs[i].title)+'</button></td><td>'+esc(r.label)+'</td><td id="decision'+i+'">'+esc(r.review)+'</td></tr>').join('')+'</tbody></table></div>'+
    report.rows.map((r,i)=>'<article class="entry" id="row'+i+'"><div class="bar"><small>'+name(i)+'</small>'+(docs[i].pmc?'<a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC'+encodeURIComponent(docs[i].pmc)+'/">Original paper ↗</a>':'')+'</div><h3>'+esc(docs[i].title)+'</h3><b>'+esc(r.label)+'</b>'+(r.missing.length?'<p class="warning">Missing support · '+esc(r.missing.join(', '))+'</p>':'')+'<div id="cite'+i+'"></div><div class="bar"><div class="ranks">'+r.docs.map((d,j)=>'<button data-i="'+i+'" data-j="'+j+'">P'+d.index+'</button>').join('')+'</div><button data-read="'+i+'">Read in context ↗</button></div><div class="bar review"><span>Reviewer decision</span><select aria-label="Decision for '+name(i)+'" data-review="'+i+'">'+choices.map(c=>'<option '+(c===r.review?'selected':'')+'>'+c+'</option>').join('')+'</select></div><textarea rows="2" aria-label="Notes for '+name(i)+'" data-note="'+i+'" placeholder="Record population, time point or reason for exclusion…">'+esc(r.notes)+'</textarea></article>').join('')
+  if(report.mode)result.insertAdjacentHTML('beforeend','<p><a href="#/live">Next · Compare graph and vector on disease control →</a></p>')
   const ranks=docs.map(()=>0)
   function cite(i,j){
    ranks[i]=j
@@ -223,7 +224,7 @@ export async function mount(root){
   if(!project.question)throw Error('Enter a question or fill in the three fields manually.')
   const r=await post('/research',{action:'parse',question:project.question})
   fields.forEach(f=>$(f).value=r.fields[f])
-  clear();update();status('Verify the extracted comparison. Correct any missing or inferred details.')
+  clear();update();status((r.mode?r.mode+' · ':'')+'Verify the extracted comparison. Correct any missing or inferred details.')
  })
  $('compare').onclick=()=>task('Linking terms in HydraDB and reading each paper with Qwen3…',async()=>{
   update()
@@ -232,7 +233,7 @@ export async function mount(root){
   if(fields.some(f=>!project.fields[f]))throw Error('Extract or enter the intervention, comparator and outcome.')
   const inputs=document.documentElement.hasAttribute('data-hosted')?{ids:papers.map(p=>p.pmc)}:{texts:papers.map(p=>p.text)}
   const report=await post('/research',{fields:project.fields,...inputs})
-  report.date=new Date().toISOString();report.question=project.question
+  report.date=report.date||new Date().toISOString();report.question=project.question
   report.rows.forEach((r,i)=>{
    if(r.digest!==papers[i].id)throw Error('Source digest mismatch.')
    r.notes='';r.review=choices[0]

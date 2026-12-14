@@ -5,10 +5,10 @@ for(const template of document.querySelectorAll('template[shadowrootmode]')){
  if(!host.shadowRoot)host.attachShadow({mode:'open'}).append(template.content)
  template.remove()
 }
-const routes={'/':'intro','/workspace':'research','/film':'film','/review':'library','/benchmark':'benchmark','/atlas':'atlas'}
+const routes={'/':'intro','/workspace':'research','/live':'desk','/film':'film','/review':'library','/benchmark':'benchmark','/atlas':'atlas'}
 const loaders={
  research:()=>import('./research.js'),
-
+ desk:()=>import('./desk.js'),
  library:()=>import('./library.js'),
  benchmark:()=>import('./library.js'),
  atlas:()=>import('./home.js')
