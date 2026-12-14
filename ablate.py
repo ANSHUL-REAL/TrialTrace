@@ -12,6 +12,7 @@ from ranking import PaperIndex
 from evaluate import answer, warm
 from candidate import score
 from report import compare
+from pilot import predict
 
 def no_links(ps):
     sections=defaultdict(set)
@@ -42,7 +43,10 @@ def ablate(name):
         different=key(docs)!=key(a['docs'])
         if different:
             changed+=1
-            pred,_=answer(q,'\n'.join(p['section']+' '+p['text'] for p in docs))
+            if report.get('reader')=='endpoint-first':
+                pred,_=predict(q,docs)
+            else:
+                pred,_=answer(q,'\n'.join(p['section']+' '+p['text'] for p in docs))
         else:
             pred=a['pred']
         control=dict(pred=pred,docs=docs)

@@ -3,8 +3,8 @@ import asyncio, threading, time, re
 from functools import lru_cache
 import numpy as np
 from engine import Encoder,connect
-from evaluate import answer
-from pipeline import SourceIndex,document_id,check_docs,context
+from pilot import predict
+from pipeline import SourceIndex,document_id,check_docs
 
 lock=threading.Lock()
 _last=None
@@ -58,7 +58,7 @@ async def analyze(text,q,emit=emit_nothing):
                     d['definitions'].append(dict(index=i,term=match[2],**ps[i]))
         emit(dict(stage='retrieval',method=method,docs=docs,seconds=retrieval))
         t=time.perf_counter()
-        pred,tokens=answer(q,context(docs))
+        pred,tokens=predict(q,docs)
         generation=time.perf_counter()-t
         arms[method]=dict(pred=pred,docs=docs,seconds=generation+retrieval,
                           retrieval=retrieval,generation=generation,tokens=tokens,api_usd=0)

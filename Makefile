@@ -17,6 +17,9 @@ eval: setup
 	$(PY) candidate.py test2 test
 	$(PY) verify_trace.py test2 --graph
 	$(PY) ablate.py test2
+	$(PY) reader_eval.py
+	$(PY) verify_trace.py test3 --graph
+	$(PY) ablate.py test3
 validate: setup
 	$(PY) evaluate.py --name dev --limit 50 --ablate
 	$(PY) report.py dev
@@ -24,6 +27,10 @@ validate: setup
 	$(PY) candidate.py dev2 dev
 	$(PY) verify_trace.py dev2 --graph
 	$(PY) ablate.py dev2
+	$(PY) pilot.py
+	$(PY) reader_eval.py --dev
+	$(PY) verify_trace.py dev3 --graph
+	$(PY) ablate.py dev3
 smoke: start
 	$(PY) evaluate.py --name smoke --limit 2 --ablate
 test:

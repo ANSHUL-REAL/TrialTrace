@@ -1,6 +1,6 @@
 # TrialTrace
 
-[Open the local homepage](http://127.0.0.1:8765/) · [Test results](results/test2/report.json) · [Prediction ledger](results/test2/ledger.csv)
+[Open the local homepage](http://127.0.0.1:8765/) · [Test results](results/test3/report.json) · [Prediction ledger](results/test3/ledger.csv)
 
 TrialTrace helps systematic reviewers check a reported comparison against its paper. Choose an intervention, comparator and outcome. Two retrieval methods independently supply the same local model with passages. Inspect the prediction, jump to its source and follow abbreviations back to their definitions. Use this for research review only. No significant difference does not establish equivalence.
 
@@ -12,24 +12,30 @@ The official Evidence Inference test split yielded 1,224 eligible questions acro
 
 | Method | Accuracy | Macro F1 | Hit@3 | Half span@3 | Correct + hit | Median | Mean | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Vector RAG | 57.76% | .578 | 34.65% | 31.77% | 23.07% | 487 ms | 500 ms | 702 ms |
-| Section control | 66.99% | .670 | 65.60% | 61.41% | 44.83% | 505 ms | 529 ms | 762 ms |
-| TrialTrace | 66.09% | .661 | 83.83% | 79.89% | 57.47% | 633 ms | 1,220 ms | 832 ms |
+| Vector RAG | 60.05% | .591 | 34.65% | 31.77% | 25.70% | 486 ms | 512 ms | 759 ms |
+| Section control | 72.71% | .724 | 65.60% | 61.41% | 50.25% | 510 ms | 535 ms | 775 ms |
+| TrialTrace | 76.88% | .764 | 83.83% | 79.89% | 67.16% | 524 ms | 562 ms | 836 ms |
 
-TrialTrace answered 809 correctly versus 707 for vector RAG. The paired accuracy gain was 8.33 percentage points (95% paper bootstrap interval 5.35 to 11.38). The difference against the section control was −0.90 points (−3.54 to 1.76). TrialTrace retrieved overlapping evidence more often than both controls. Its advantage over the section control was 18.23 points (14.56 to 21.92).
+TrialTrace answered 941 correctly versus 735 for vector RAG. The paired accuracy gain was 16.83 percentage points (95% paper bootstrap interval 13.34 to 20.54). The difference against the section control was +4.17 points (+1.73 to +6.66). TrialTrace retrieved overlapping evidence more often than both controls. Its advantage over the section control was 18.23 points (14.56 to 21.92).
 
-The [matched control](results/test2/ablation.csv) disabled entity and arm links while retaining the other scoring terms. It reached 67.40% accuracy and 83.99% Hit@3. Links changed the ordered context on 235 questions. They fixed 12 answers and broke 28, a net −1.31 percentage points (95% interval −2.31 to −0.26). The evidence difference was −0.16 points (−0.90 to 0.54). The full pipeline beats dense retrieval. These data attribute no aggregate accuracy gain to entity and arm links. Their demonstrated use here is navigating from a result to its definition.
+The [matched control](results/test3/ablation.csv) used the same scoring weights with entity and trial-group links disabled. Accuracy was 76.96% and Hit@3 was 83.99%. Links changed the ordered context on 235 questions, correcting 12 answers and losing 13. The paired accuracy difference was −0.08 percentage points (95% interval −0.88 to +0.74). The graph provides navigable source paths. The data do not establish a separate accuracy advantage from the links.
 
-Mean query time includes a 704.99-second outlier. The cause was not verified. Most time was model inference. Mean retrieval took 4.22 ms for the indexed graph and 8.20 ms for MiniLM. Indexing took 218.69 s for the graph and 614.12 s for vector search. Including setup, raw means were 1.399 s and 1.002 s per query. Background work on the laptop and separate measurement windows limit speed comparisons. The source audit checked 11,016 excerpts, and replaying the paper graphs reproduced all 1,224 ordered rankings and their paths.
+The revised reader asks the model to check the endpoint, time point, direction and between-group significance explicitly. On the same 50 validation questions used for development, graph accuracy rose from 64% to 84%. The full follow-up revisited an already evaluated official test split. It used the same ordered passages as [version two](results/test2/report.json) and fresh generations for all three methods. The earlier reader scored 66.09% graph accuracy and 57.47% correct with overlap. No fresh held-out replication is claimed. The original [version one](results/test/report.json) graph scored 65.85% accuracy and 64.53% evidence Hit@3.
 
-This follow-up used the same published test split after the first run had been evaluated. Development used 50 validation prompts. The second run reused the first run's vector and section predictions and timings, then ran the revised graph method on every question. The [first graph version](results/test/report.json) scored 65.85% accuracy and 64.53% evidence Hit@3. There is no fresh held-out replication. The 50-question [development run](results/dev2/report.json) and historical Qwen2.5 pilot are separate.
+Each query time adds the saved retrieval measurement to the revised generation measurement. Mean retrieval was 4.22 ms for the indexed graph and 8.20 ms for MiniLM. Indexing took 218.69 s for the graph and 614.12 s for vector search. Including setup, means were 0.741 s and 1.014 s per question. Interrupted questions were retried from the last complete row. Times describe successful attempts and exclude downtime. Occasional browser tests also used the model. The [source manifest](results/test3/sources.json) covers 11,016 excerpts.
 
 ## Demo
 
-1. Open [Study desk](http://127.0.0.1:8765/). Select **Compare document** for the time-to-progression question. The trace receives real events over NDJSON. The two methods run in sequence. Inspect the numbered passages and the retrieval log.
-2. Follow **See TTP defined in P24** to read the abbreviation in context. Return to the result in P35. Check the expert annotation, then try disease control rate on the same report. The reader normalizes the sample drug spelling for display. Edit fields shows the original dataset spelling. The expert label is fetched only after the live predictions for a matching example.
-3. Open [Evidence library](http://127.0.0.1:8765/review?run=test), choose **Vector wins vs graph**, and show a failure. Open [Benchmark](http://127.0.0.1:8765/review?run=test#benchmark) for both controls, source offsets, cost and latency.
+1. Start on [Overview](http://127.0.0.1:8765/) and explore the three source quotations. Open [Study desk](http://127.0.0.1:8765/live). Select **Compare document** for the time-to-progression question. The trace receives real events over NDJSON. The two methods run in sequence. Inspect the numbered passages and the retrieval log.
+2. The revised reader can miss this time-to-progression question even with the relevant passage. Inspect the expert label. Follow **See TTP defined in P24** to read the abbreviation in context. Return to the result in P35. Check the expert annotation, then try disease control rate on the same report for a graph win over vector RAG. The reader normalizes the sample drug spelling for display. Edit fields shows the original dataset spelling. The expert label is fetched only after the live predictions for a matching example.
+3. Open [Evidence library](http://127.0.0.1:8765/review?run=test), choose **Vector wins vs graph**, and show a failure. Open [Benchmark](http://127.0.0.1:8765/benchmark) for both controls, source offsets, cost and latency.
 4. Open [Atlas](http://127.0.0.1:8765/atlas) to explore the 64 passages in PMC4815882. The shape is illustrative. Each strand is one passage. Arrow keys navigate and Enter opens the text. The cover engraving on the desk is decorative.
+
+## MacBook and browser access
+
+From the extracted project directory, run `python3 viewer.py` with Python 3.12 and open [TrialTrace](http://127.0.0.1:8765/). This works as a saved-results viewer with the standard library. Internet access is needed for first-time article retrieval. The native model and database bootstrap currently targets Windows with WSL or Linux x64. For a live Mac browser demo, run the full stack on a configured host and forward port 8765 over an authorized SSH connection (`ssh -N -L 8765:127.0.0.1:8765 user@host`). Keep the model and database private. The Mac then uses the same localhost URL. No hosted service is included.
+
+Browser checks used Chrome, Firefox and Playwright WebKit on Windows, including 1280 × 800 and 1440 × 900 layouts. Native Safari on macOS remains unverified.
 
 ## Reproduce on Windows x64
 
@@ -50,7 +56,7 @@ The sample opens a case where the methods disagree. Choose Vector wins vs graph 
 
 If script activation is disabled, run .venv/Scripts/make.exe directly. The bundled setup installs GNU Make inside the virtual environment. The default GPU is Vulkan1 on the development laptop. Use bin/vk/llama-server.exe --list-devices and set $env:TRIAL_DEVICE='Vulkan0' before setup if the discrete GPU is device 0. Startup downloads versioned dependencies and checksum-checked model files. It extracts graph-node and GraphBLAS from the official linux/amd64 HydraDB 0.5.0 image, without Docker. Do not expose the local plaintext services to the network. Ports 7687, 8443, 9090 and 8092 must be available. The graph store lives in WSL /dev/shm and is rebuilt from the text. No external API key is needed.
 
-make validate runs the first 50 eligible validation prompts in release order. make eval scores all eligible official test prompts and runs both graph versions, both controls and matched link removal. It writes local paired.jsonl files to results/test and results/test2. The latter includes report.json, ablation.json, ledgers, sources.json and a compressed trace without excerpt text. Allow time for thousands of local generations. Each pair is flushed immediately. For an interrupted run on unchanged code and inputs:
+make validate runs the first 50 eligible validation prompts in release order. make eval scores all eligible official test prompts and runs both graph versions, both controls and matched link removal. It writes local paired.jsonl files to results/test, results/test2 and results/test3. The latter includes report.json, ablation.json, ledgers, sources.json and a compressed trace without excerpt text. Allow time for thousands of local generations. Each pair is flushed immediately. For an interrupted run on unchanged code and inputs:
 
     python setup_local.py start
     .venv/Scripts/python.exe evaluate.py --name test --split test --ablate --resume
@@ -59,8 +65,11 @@ make validate runs the first 50 eligible validation prompts in release order. ma
     .venv/Scripts/python.exe candidate.py test2 test --resume
     .venv/Scripts/python.exe verify_trace.py test2 --graph
     .venv/Scripts/python.exe ablate.py test2
+    .venv/Scripts/python.exe reader_eval.py --resume
+    .venv/Scripts/python.exe verify_trace.py test3 --graph
+    .venv/Scripts/python.exe ablate.py test3
 
-Use `verify_trace.py test2` without `--graph` to check the shipped trace against the pinned corpus and recompute metrics without generating answers. The optional graph replay needs the populated database from the run.
+Use `verify_trace.py test3` without `--graph` to check the shipped trace against the pinned corpus and recompute metrics without generating answers. The optional graph replay needs the populated database from the run.
 
 ## Data contract
 

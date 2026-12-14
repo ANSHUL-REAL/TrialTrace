@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrialTrace · Overview</title>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/app.css">
+</head><body>
+<header id="top"><div class="wide">
+<a class="logo" href="/"><img src="/assets/mark.svg" width="32" alt="">TrialTrace</a>
+<nav aria-label="Main"><a href="/">Overview</a><a href="/live">Study desk</a><a href="/review">Evidence library</a><a href="/benchmark">Benchmark</a><a href="/atlas">Atlas</a></nav>
+<a class="event" href="/#method">HydraDB &nbsp;/&nbsp; Prove It</a>
+</div></header>
+<main id="intro" class="wide" hidden>
+<section class="opening">
+<div class="lead"><div class="stamp">Clinical research &nbsp; / &nbsp; Evidence review</div>
+<h1>Which passage<br>supports the <em>finding?</em></h1>
+<p>A clinical trial may define an outcome in Methods and report it pages later under an abbreviation. TrialTrace helps systematic reviewers follow that connection and check the result against the original paper.</p>
+<div class="stack">SelfGraph extracts the terms. HydraDB connects the passages.</div>
+<div class="actions"><a href="/live">Explore a trial <span>→</span></a><a href="/benchmark">See the benchmark ↗</a></div>
+</div>
+<figure class="print"><figcaption><span>Fig. 01 &nbsp; / &nbsp; Evidence path</span><span>PMC4815882</span></figcaption>
+<svg id="weave" viewBox="0 0 620 340" role="img" aria-label="Passage 24 defines time to progression. TTP connects the definition to results in passages 35 and 36."></svg>
+<div id="legend"><button data-step="0">24 &nbsp; Definition</button><button data-step="1">35 &nbsp; Finding</button><button data-step="2">36 &nbsp; Values</button></div>
+<blockquote id="quote" aria-live="polite"></blockquote>
+</figure></section>
+<section class="proof" id="proof"><div><div class="stamp">Evidence Inference</div><h2>Official test split</h2><small id="scope">Loading results…</small></div><div id="scores"></div></section>
+<section id="method"><div class="stamp">HydraDB &nbsp; / &nbsp; Prove It Hackathon</div><h2>From a paper to a checkable answer</h2>
+<div class="steps">
+<article><h3>01 &nbsp; SelfGraph</h3><p>SelfGraph splits the paper into passages and extracts named entities. Each passage keeps its position in the source text.</p></article>
+<article><h3>02 &nbsp; HydraDB</h3><p>HydraDB stores links between passages, terms, trial groups and sections. TrialTrace follows those links and ranks evidence for the outcome you chose.</p></article>
+<article><h3>03 &nbsp; Same-model comparison</h3><p>Local Qwen3 4B reads three passages per method. Compare its answers using graph retrieval and MiniLM vector search, then check both against the original text.</p></article>
+</div><p id="limits"></p><a href="/benchmark">Inspect controls, latency and API costs →</a></section>
+<footer>TrialTrace &nbsp; / &nbsp; Research use only. A reviewer should verify every finding.</footer>
+</main>
+<div id="desk" hidden><!--desk--></div>
+<div id="library" hidden><!--library--></div>
+<div id="benchmark" hidden><!--benchmark--></div>
+<div id="atlas" hidden><!--atlas--></div>
+<script type="module" src="/assets/app.js"></script>
+</body></html>

@@ -1,4 +1,6 @@
-const $=id=>document.getElementById(id)
+import {atlas} from './atlas.js'
+export function mount(root){
+const $=id=>root.getElementById(id)
 const get=async path=>(await fetch(path)).json()
 let completed=false
 async function update(){
@@ -18,7 +20,7 @@ async function update(){
  $('control').textContent='The section-aware control scored '+pct(m.flat.accuracy)+' accuracy without graph expansion. Evidence hit rate counts any overlap with expert-marked text in the top three passages.'
  completed=m.complete
  if(completed)$('run').textContent=m.papers+' papers · '+m.model
- if(completed)document.querySelectorAll('a[href="/review#benchmark"]').forEach(a=>a.href='/review?run=test#benchmark')
+ if(completed)root.querySelectorAll('a[href="/review#benchmark"]').forEach(a=>a.href='/review?run=test#benchmark')
 }
 update();setInterval(update,30000)
 function draw(data){
@@ -68,3 +70,6 @@ function draw(data){
  })
 }
 get('/assets/figure.json').then(draw)
+
+atlas(root,$,get)
+}

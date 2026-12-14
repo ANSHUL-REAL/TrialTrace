@@ -1,0 +1,1033 @@
+{
+  "split": "validation",
+  "time": "generation only",
+  "metrics": {
+    "pairs": 50,
+    "graph": {
+      "accuracy": 0.84,
+      "macro_f1": 0.7950819672131147,
+      "evidence_hit_at_3": 0.8367346938775511,
+      "scorable": 49,
+      "correct_with_overlap": 0.7551020408163265,
+      "mean_seconds": 0.6301849599997513,
+      "p95_seconds": 0.8135867000150029,
+      "mean_input_tokens": 519.2,
+      "api_usd_per_question": 0
+    },
+    "vector": {
+      "accuracy": 0.62,
+      "macro_f1": 0.5743295019157089,
+      "evidence_hit_at_3": 0.40816326530612246,
+      "scorable": 49,
+      "correct_with_overlap": 0.30612244897959184,
+      "mean_seconds": 0.581334811997367,
+      "p95_seconds": 0.7106922100239899,
+      "mean_input_tokens": 466.72,
+      "api_usd_per_question": 0
+    },
+    "graph_only": 12,
+    "vector_only": 1
+  },
+  "rows": [
+    {
+      "prompt": "5454",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.7456980000133626,
+          "tokens": 518,
+          "hit": false,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.4540176999871619,
+          "tokens": 368,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5456",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.6084015999804251,
+          "tokens": 533,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.5585830999771133,
+          "tokens": 444,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "5457",
+      "arms": {
+        "graph": {
+          "pred": -1,
+          "seconds": 0.4956713999854401,
+          "tokens": 440,
+          "hit": true,
+          "correct": false
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.49498969997512177,
+          "tokens": 425,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5458",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.603418699989561,
+          "tokens": 531,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6362156999530271,
+          "tokens": 533,
+          "hit": true,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5453",
+      "arms": {
+        "graph": {
+          "pred": -1,
+          "seconds": 0.5945249000214972,
+          "tokens": 522,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": -1,
+          "seconds": 0.47221639996860176,
+          "tokens": 322,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "982",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5138756000087596,
+          "tokens": 478,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": -1,
+          "seconds": 0.631509399972856,
+          "tokens": 529,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "983",
+      "arms": {
+        "graph": {
+          "pred": -1,
+          "seconds": 0.5750958000426181,
+          "tokens": 525,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5331076000002213,
+          "tokens": 474,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "984",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5767044000094756,
+          "tokens": 492,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6786968999658711,
+          "tokens": 573,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "981",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6069055999978445,
+          "tokens": 529,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5498079999815673,
+          "tokens": 510,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "3860",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5066886999993585,
+          "tokens": 356,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6080894999904558,
+          "tokens": 500,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3862",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.4974154000519775,
+          "tokens": 448,
+          "hit": false,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.571362099959515,
+          "tokens": 432,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3859",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5857987999916077,
+          "tokens": 430,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6906719999969937,
+          "tokens": 544,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3857",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5855426000198349,
+          "tokens": 447,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5359417999861762,
+          "tokens": 399,
+          "hit": true,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3858",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.532702500000596,
+          "tokens": 432,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5493570999824442,
+          "tokens": 448,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3861",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5417360999854282,
+          "tokens": 450,
+          "hit": false,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5695144000346772,
+          "tokens": 431,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4686",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.6068411000305787,
+          "tokens": 472,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.7060542999533936,
+          "tokens": 531,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "4802",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.5415776000008918,
+          "tokens": 399,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5827744000125676,
+          "tokens": 459,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "4799",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5370050999918021,
+          "tokens": 415,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.48866740002995357,
+          "tokens": 483,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "4800",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.682901399966795,
+          "tokens": 492,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.6895430000149645,
+          "tokens": 558,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4803",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.51082739996491,
+          "tokens": 391,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.5857564999605529,
+          "tokens": 478,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "4801",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.4979952999856323,
+          "tokens": 384,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.541951599996537,
+          "tokens": 414,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3007",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.65270789997885,
+          "tokens": 502,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6674078999785706,
+          "tokens": 515,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3008",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.668908299994655,
+          "tokens": 552,
+          "hit": false,
+          "correct": false
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.698007199971471,
+          "tokens": 549,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3009",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.7041757000260986,
+          "tokens": 563,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6879178999806754,
+          "tokens": 629,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4978",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5049750000471249,
+          "tokens": 379,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.36966960004065186,
+          "tokens": 287,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4979",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.36332489998312667,
+          "tokens": 281,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6813333000172861,
+          "tokens": 563,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4981",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.7340719000203535,
+          "tokens": 591,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.6238810999784619,
+          "tokens": 485,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "4980",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.43581719999201596,
+          "tokens": 289,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.4450118000386283,
+          "tokens": 381,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4539",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.8270639999536797,
+          "tokens": 682,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.6768517000018619,
+          "tokens": 563,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4540",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.6383759999880567,
+          "tokens": 563,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.8198703000089154,
+          "tokens": 670,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4541",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5574047000263818,
+          "tokens": 479,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.53707940003369,
+          "tokens": 469,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "4537",
+      "arms": {
+        "vector": {
+          "pred": -1,
+          "seconds": 0.5556160000269301,
+          "tokens": 510,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": -1,
+          "seconds": 0.6712518000276759,
+          "tokens": 598,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "4538",
+      "arms": {
+        "graph": {
+          "pred": -1,
+          "seconds": 0.6863638000213541,
+          "tokens": 598,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": -1,
+          "seconds": 0.5572590999654494,
+          "tokens": 510,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "920",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5768995999824256,
+          "tokens": 475,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5540359999868087,
+          "tokens": 493,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "921",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5973429000005126,
+          "tokens": 527,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.6359472000040114,
+          "tokens": 489,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "922",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5445170000311919,
+          "tokens": 481,
+          "hit": false,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5799492999794893,
+          "tokens": 474,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5225",
+      "arms": {
+        "graph": {
+          "pred": -1,
+          "seconds": 0.6110576000064611,
+          "tokens": 463,
+          "hit": false,
+          "correct": false
+        },
+        "vector": {
+          "pred": -1,
+          "seconds": 0.5330302999936976,
+          "tokens": 497,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5226",
+      "arms": {
+        "vector": {
+          "pred": -1,
+          "seconds": 0.598677099973429,
+          "tokens": 525,
+          "hit": true,
+          "correct": false
+        },
+        "graph": {
+          "pred": -1,
+          "seconds": 0.5750222000060603,
+          "tokens": 484,
+          "hit": true,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5227",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6206553000374697,
+          "tokens": 527,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.8607370000099763,
+          "tokens": 523,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5229",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.6394751999760047,
+          "tokens": 533,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.4896039000013843,
+          "tokens": 317,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5224",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.6263003999483772,
+          "tokens": 563,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5452227999921888,
+          "tokens": 501,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "5228",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.5589404000202194,
+          "tokens": 499,
+          "hit": true,
+          "correct": false
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.5732295999769121,
+          "tokens": 456,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3096",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6280499999993481,
+          "tokens": 429,
+          "hit": false,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.609226500033401,
+          "tokens": 395,
+          "hit": false,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "954",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.7160239000222646,
+          "tokens": 541,
+          "hit": false,
+          "correct": false
+        },
+        "graph": {
+          "pred": 1,
+          "seconds": 0.657266800000798,
+          "tokens": 542,
+          "hit": false,
+          "correct": false
+        }
+      },
+      "gold": -1
+    },
+    {
+      "prompt": "956",
+      "arms": {
+        "graph": {
+          "pred": 1,
+          "seconds": 0.6818780000321567,
+          "tokens": 517,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.6301673999987543,
+          "tokens": 472,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 1
+    },
+    {
+      "prompt": "955",
+      "arms": {
+        "vector": {
+          "pred": 1,
+          "seconds": 0.7807028999668546,
+          "tokens": 423,
+          "hit": null,
+          "correct": false
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.8089711000211537,
+          "tokens": 760,
+          "hit": null,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3288",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.708335499977693,
+          "tokens": 587,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 1,
+          "seconds": 0.625806099968031,
+          "tokens": 517,
+          "hit": true,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3289",
+      "arms": {
+        "vector": {
+          "pred": -1,
+          "seconds": 0.5396663999999873,
+          "tokens": 477,
+          "hit": true,
+          "correct": false
+        },
+        "graph": {
+          "pred": -1,
+          "seconds": 0.8054700000211596,
+          "tokens": 674,
+          "hit": true,
+          "correct": false
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3290",
+      "arms": {
+        "graph": {
+          "pred": 0,
+          "seconds": 0.8173631000099704,
+          "tokens": 670,
+          "hit": true,
+          "correct": true
+        },
+        "vector": {
+          "pred": 0,
+          "seconds": 0.5791931000421755,
+          "tokens": 505,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    },
+    {
+      "prompt": "3291",
+      "arms": {
+        "vector": {
+          "pred": 0,
+          "seconds": 0.7022512999828905,
+          "tokens": 590,
+          "hit": true,
+          "correct": true
+        },
+        "graph": {
+          "pred": 0,
+          "seconds": 0.7244696000125259,
+          "tokens": 623,
+          "hit": true,
+          "correct": true
+        }
+      },
+      "gold": 0
+    }
+  ]
+}

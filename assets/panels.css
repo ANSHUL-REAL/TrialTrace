@@ -1,0 +1,21 @@
+.surface{--paper:#f7f6f1;--ink:#252622;--carbon:#24544e;background:#f7f6f1;color:#252622}
+.surface main.shell,.desk main,.atlas .container{width:min(92vw,1460px);max-width:none;margin-inline:auto;padding-inline:0}
+.surface .bar{margin:0 0 24px}.surface .bar h1{margin:0}
+.surface .shell{padding-block:36px}
+.surface .ink{background:#193e39}
+.surface .ink h1{font-size:clamp(46px,5vw,76px)}
+.surface .arm.active{background:#24544e;border-color:#24544e}
+.surface #list{max-height:calc(100dvh - 360px)}
+.surface .item.selected{background:#e5ebe1}
+@media(min-width:781px){.surface .document{top:73px}}
+.surface #methods{scroll-margin-top:90px}
+.surface #trace,.surface #output{scroll-margin-top:90px}
+#metrics .chart{max-width:none}
+@media(max-width:780px){
+.surface .shell{padding-top:18px}.surface #list{max-height:125px;min-height:0}
+.bar{flex-wrap:wrap;gap:12px}.bar #progress{display:none}
+#metrics .metrics-scroll td[data-label]:before{content:attr(data-label)}
+.surface .bar h1{font-size:26px}
+.surface .tools{gap:8px}
+}
+#verify.conflict:not([hidden]){background:#f3e5d8;color:#7e3327}#verify.conflict span{flex-basis:100%}

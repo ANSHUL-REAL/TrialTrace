@@ -1,5 +1,6 @@
+export function mount(root){
 'use strict';
-const $=id=>document.getElementById(id), say=(id,t)=>$(id).textContent=t;
+const $=id=>root.getElementById(id), say=(id,t)=>$(id).textContent=t;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const keys=['Intervention','Comparator','Outcome'], ms=s=>Math.round(s*1000)+' ms';
 let source='', sample, query, arms={}, size=100, busy=false, questions=[], currentSample=0;
@@ -51,11 +52,11 @@ function zoom(delta){
   $('paper').style.setProperty('--size',size/100*(innerWidth<=780?16:18)+'px');
 }
 $('plus').onclick=()=>zoom(10);$('minus').onclick=()=>zoom(-10);
-$('expand').onclick=()=>{const full=document.body.classList.toggle('full');say('expand',full?'×':'⛶');$('expand').ariaLabel=full?'Close expanded document':'Expand document'};
+$('expand').onclick=()=>{const full=root.querySelector('.surface').classList.toggle('full');say('expand',full?'×':'⛶');$('expand').ariaLabel=full?'Close expanded document':'Expand document'};
 function reset(){
   arms={};
   $('log').replaceChildren();$('verify').hidden=true;
-  document.querySelectorAll('#trace .on').forEach(node=>node.classList.remove('on','finished'));
+  root.querySelectorAll('#trace .on').forEach(node=>node.classList.remove('on','finished'));
   $('output').hidden=true;$('run').hidden=false;
   say('timer','Ready');say('activity','Both methods use the same report and the same local model.');
   render();
@@ -122,7 +123,7 @@ $('use').onclick=async()=>{
 const names={graph:'HydraDB',vector:'Vector RAG'};
 function cite(method,i){
   const d=arms[method].docs[i];
-  document.querySelectorAll('.rank').forEach(b=>{const on=b.dataset.key===method+i;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  root.querySelectorAll('.rank').forEach(b=>{const on=b.dataset.key===method+i;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
   say('citation',names[method]+'   /   '+d.section.replace(/^BODY\./,'').replace(/:+$/,'').replaceAll('.',' / ')+'   /   P'+d.index);
   say('excerpt',d.text);$('excerpt').scrollTop=0;
   say('why',d.path.length?d.path.join('  ·  ').replaceAll('->','→'):'MiniLM → cosine similarity → rank '+(i+1));
@@ -148,7 +149,14 @@ async function verify(current){
     if(!test)return;
     const r=await (await fetch('/case/'+test.id+'?run=dev')).json();
     if(current!==arms||r.source!==source||r.query.PromptID!==test.query.PromptID)return;
+    const mismatch=arms.graph.pred!==r.gold;
+    $('verify').classList.toggle('conflict',mismatch);
     $('verify').innerHTML='<b>Expert label · '+outcomes[r.gold+1]+'</b><a href="/review?run=dev&prompt='+r.query.PromptID+'">Check annotations ↗</a>';
+    if(mismatch){
+      const warning=document.createElement('span');
+      warning.textContent=(arms.vector.pred!==r.gold?'Both predictions disagree':'The graph prediction disagrees')+' with the expert label. Review the original passage.';
+      $('verify').append(warning);
+    }
     $('verify').hidden=false;
   }catch{}
 }
@@ -210,14 +218,14 @@ async function compare(){
   try{
     const res=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,...query})});
     if(!res.ok)throw Error('Start the local viewer on port 8765 and retry.');
-    const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
+    const reader=res.body.getReader(),decoder=new TextDecoder();
     let pending='',finished=false;
     while(!finished){
       const {value,done}=await reader.read();if(done)throw Error('Comparison interrupted. Retry when the local services are ready.');
-      const lines=(pending+value).split('\n');pending=lines.pop();
+      const lines=(pending+decoder.decode(value,{stream:true})).split('\n');pending=lines.pop();
       for(const line of lines)if(line&&stage(JSON.parse(line)))finished=true;
     }
-  }catch(e){say('timer','Paused');say('activity',e.message);document.querySelectorAll('#routes .on').forEach(n=>n.classList.add('finished'));}
+  }catch(e){say('timer','Paused');say('activity',e.message);root.querySelectorAll('#routes .on').forEach(n=>n.classList.add('finished'));}
   finally{clearInterval(timer);lock(false);}
 }
 $('run').onclick=$('again').onclick=compare;
@@ -226,3 +234,5 @@ fetch('/report?run=test').then(r=>r.json()).then(r=>{
   const g=r.graph,p=x=>(x*100).toFixed(1)+'%';
   $('summary').innerHTML='<div class="eyeline">Test split · '+r.pairs.toLocaleString()+' questions<span class="rule"></span><a href="/review?run=test#benchmark">Benchmark ↗</a></div><div class="stats">'+[[p(g.accuracy),'Graph accuracy'],[p(g.evidence_hit_at_3),'Evidence hit @3'],[ms(g.median_seconds||g.mean_seconds),g.median_seconds?'Median query time':'Mean query time']].map(([v,l])=>'<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div><small>Vector RAG scored '+p(r.vector.accuracy)+' accuracy. Evidence counts any overlap on '+g.scorable.toLocaleString()+' annotated questions. Mean '+ms(g.mean_seconds)+' including outliers · indexing excluded · $0 API fees per question.</small>';
 }).catch(()=>say('summary','Benchmark unavailable.'));
+
+}

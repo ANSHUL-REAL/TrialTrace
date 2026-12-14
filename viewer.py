@@ -5,6 +5,21 @@ from pathlib import Path
 import json, re, functools, gzip
 from dataset import fetch
 
+def application():
+    def read(name):
+        return Path(name).read_text(encoding='utf8')
+    html=read('app.html')
+    for key,page,styles in [
+        ('desk','desk',['desk']),
+        ('library','index',['library','workspace']),
+        ('benchmark','index',['library','workspace']),
+        ('atlas','home',['home','atlas'])]:
+        css='\n'.join(read('assets/'+s+'.css') for s in ['site',*styles,'panels'])
+        css=re.sub(r'\bbody\b','.surface',css).replace(':root',':host')
+        panel=f'<template shadowrootmode="open"><style>{css}</style><div class="surface {key}">{read(page+".html")}</div></template>'
+        html=html.replace('<!--'+key+'-->',panel)
+    return html.encode()
+
 @functools.lru_cache(maxsize=32)
 def paper(pmc):
     return fetch('txt_files/PMC'+pmc+'.txt').read_text(encoding='utf8')
@@ -80,15 +95,11 @@ class Handler(BaseHTTPRequestHandler):
             if not path.is_file():return self.send_error(404)
             mime={'.woff2':'font/woff2','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript'}
             return self.send(path.read_bytes(),mime[path.suffix])
-        if url.path=='/review':
-            return self.send(Path('index.html').read_bytes(),'text/html')
-        if url.path in ('/live','/'):
-            return self.send(Path("desk.html").read_bytes(),"text/html")
+        if url.path in ('/','/live','/review','/benchmark','/atlas'):
+            return self.send(application(),'text/html')
         if url.path=='/sample':
             return self.send(dict(source=paper('4815882'),questions=[
                 dict(id=i,query=archived('dev')[i]['query']) for i in (37,41)]))
-        if url.path=='/atlas':
-            return self.send(Path("home.html").read_bytes(),"text/html")
         if url.path=='/favicon.ico':
             self.send_response(204)
             return self.end_headers()
@@ -96,7 +107,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(dict(done=progress(),total=1224))
         name=parse_qs(url.query).get('run',['dev'])[0]
         if name not in ('dev','test'):return self.send_error(404)
-        if (Path('results')/(name+'2')/'trace.json.gz').exists():
+        if (Path('results')/(name+'3')/'ablation.json').exists():
+            name+='3'
+        elif (Path('results')/(name+'2')/'trace.json.gz').exists():
             name+='2'
         root=Path("results")/name
         def stats_for_run():

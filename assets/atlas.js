@@ -1,4 +1,5 @@
-(async function(){
+export async function atlas(root,$,get){
+
 const [graph,offsets]=await Promise.all([get('/assets/figure.json'),get('/assets/offsets.json')])
 const canvas=$('volume'), ctx=canvas.getContext('2d'), tau=Math.PI*2
 const {sin,cos}=Math, docs=graph['paper:PMC4815882']
@@ -90,7 +91,7 @@ function select(n){
  $('section').textContent=section(active)
  $('passage').textContent='P'+String(active).padStart(2,'0')+' · 64 passages'
  $('tag').textContent='P'+String(active).padStart(2,'0')+' · '+keys[active].length+' links'
- document.querySelectorAll('#ticks button').forEach((b,i)=>{b.classList.toggle('on',i===active);b.tabIndex=i===active?0:-1;b.setAttribute('aria-pressed',String(i===active))})
+ root.querySelectorAll('#ticks button').forEach((b,i)=>{b.classList.toggle('on',i===active);b.tabIndex=i===active?0:-1;b.setAttribute('aria-pressed',String(i===active))})
  render()
  if($('reader').open)excerpt()
 }
@@ -138,4 +139,4 @@ canvas.onkeydown=$('ticks').onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);if(e.target!==canvas)$('ticks').children[active].focus()}
 }
 playState();select(36);requestAnimationFrame(loop)
-})()
+}

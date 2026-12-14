@@ -1,0 +1,52 @@
+{
+  "pairs": 50,
+  "vector": {
+    "accuracy": 0.62,
+    "macro_f1": 0.5743295019157089,
+    "evidence_hit_at_3": 0.40816326530612246,
+    "scorable": 49,
+    "correct_with_overlap": 0.30612244897959184,
+    "mean_seconds": 0.6164478639984736,
+    "p95_seconds": 1.2138517400133424,
+    "mean_input_tokens": 466.72,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.32653061224489793
+  },
+  "graph": {
+    "accuracy": 0.84,
+    "macro_f1": 0.7950819672131147,
+    "evidence_hit_at_3": 0.8367346938775511,
+    "scorable": 49,
+    "correct_with_overlap": 0.7551020408163265,
+    "mean_seconds": 0.6786354319984094,
+    "p95_seconds": 1.1530770399811445,
+    "mean_input_tokens": 519.2,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.8367346938775511
+  },
+  "flat": {
+    "accuracy": 0.74,
+    "macro_f1": 0.7048967735242245,
+    "evidence_hit_at_3": 0.7142857142857143,
+    "scorable": 49,
+    "correct_with_overlap": 0.5714285714285714,
+    "mean_seconds": 0.6780149680032628,
+    "p95_seconds": 1.158304375006991,
+    "mean_input_tokens": 486.14,
+    "api_usd_per_question": 0,
+    "majority_span_at_3": 0.6938775510204082
+  },
+  "graph_only": 12,
+  "vector_only": 1,
+  "split": "validation",
+  "valid_prompts": 1237,
+  "papers": 13,
+  "model": "Qwen3-4B-Q4_K_M",
+  "complete": false,
+  "shared_index_s": 22.539212800067617,
+  "graph_index_s": 10.070008799957577,
+  "retriever": "PaperIndex",
+  "source": "dev2",
+  "reader": "endpoint-first",
+  "timing": "saved retrieval plus measured generation"
+}
